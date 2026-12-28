@@ -7,7 +7,10 @@ authors = [
     { name = "El habib ridouane", email = "ridouanelhabib1@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "langchain-community>=0.4.2",
+    "pypdf>=7.4.2",
+]
 
 [project.scripts]
 wordcup-rag = "wordcup_rag:main"
