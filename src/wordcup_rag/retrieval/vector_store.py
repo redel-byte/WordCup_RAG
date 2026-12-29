@@ -1,3 +1,5 @@
+import hashlib
+import json
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -19,9 +21,22 @@ def create_vector_store(
 
     if not documents:
         raise ValueError("Cannot index an empty document list")
-    return Chroma.from_documents(
+
+    ids = [hashlib.sha256(json.dumps(
+        [d.page_content, d.metadata], sort_keys=True, ensure_ascii=False,
+    ).encode("utf-8")).hexdigest() for d in documents]
+
+    store = Chroma.from_documents(
         documents=documents,
         embedding=embeddings,
+        ids=ids,
         collection_name=collection_name,
         persist_directory=str(persist_directory),
     )
+    active_ids = set(ids)
+    for source in {d.metadata["source"] for d in documents}:
+        old_ids = store.get(where={"source": source}, include=[])["ids"]
+        stale_ids = [doc_id for doc_id in old_ids if doc_id not in active_ids]
+        if stale_ids:
+            store.delete(ids=stale_ids)
+    return store
