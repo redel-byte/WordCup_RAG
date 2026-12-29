@@ -3,7 +3,8 @@ from typing import TYPE_CHECKING
 
 from wordcup_rag.config.settings import CHROMA_DB, COLLECTION_NAME, PDF_PATH
 from wordcup_rag.embeddings.embedding_model import create_embeddings
-from wordcup_rag.ingestion.preprocessing import prepare_articles
+from wordcup_rag.ingestion.preprocessing import prepare_paragraphs
+from wordcup_rag.ingestion.chunking import chunk_paragraphs
 from wordcup_rag.retrieval.vector_store import create_vector_store
 
 if TYPE_CHECKING:
@@ -17,7 +18,7 @@ def index_pdf(
     collection_name: str = COLLECTION_NAME,
     embeddings: "Embeddings | None" = None,
 ) -> "Chroma":
-    articles = prepare_articles(pdf_path)
+    chunks = chunk_paragraphs(prepare_paragraphs(pdf_path))
     if embeddings is None:
         embeddings = create_embeddings()
-    return create_vector_store(articles, embeddings, persist_directory, collection_name)
+    return create_vector_store(chunks, embeddings, persist_directory, collection_name)
