@@ -1,7 +1,8 @@
 import re
 from pathlib import Path
 
-from langchain_community.document_loaders import PyPDFLoader
+from wordcup_rag.config.settings import FIRST_ARTICLE_PAGE, LAST_ARTICLE_PAGE
+from wordcup_rag.ingestion.document_loader import load_pdf_pages
 from langchain_core.documents import Document
 
 
@@ -14,11 +15,12 @@ def clean_text(text: str) -> str:
 
 
 def prepare_pdf(pdf_path: Path) -> list[Document]:
-    pages = PyPDFLoader(str(pdf_path), mode="page").load()
+    pdf_path = Path(pdf_path)
+    pages = load_pdf_pages(pdf_path)
 
     prepared = []
     for physical_page, raw in enumerate(pages, start=1):
-        if not 8 <= physical_page <= 72:
+        if not FIRST_ARTICLE_PAGE <= physical_page <= LAST_ARTICLE_PAGE:
             continue
 
         cleaned = clean_text(raw.page_content)
@@ -53,36 +55,21 @@ def remove_page_furniture(text: str, physical_page: int) -> str:
 
 
 def prepare_articles(pdf_path: Path) -> list[Document]:
-    pages = PyPDFLoader(str(pdf_path), mode="page").load()
-
+    """Return one document per article, excluding PDF page furniture."""
+    pdf_path = Path(pdf_path)
     prepared = []
-    for physical_page, raw in enumerate(pages, start=1):
-        if not 8 <= physical_page <= 72:
-            continue
+    for page in prepare_pdf(pdf_path):
+        cleaned = remove_page_furniture(page.page_content, page.metadata["physical_page"])
+        if cleaned:
+            prepared.append(Document(page_content=cleaned, metadata=page.metadata))
 
-        cleaned = clean_text(raw.page_content)
-        if not cleaned:
-            raise ValueError(f"No extracted text on physical page {physical_page}")
-
-        cleaned = remove_page_furniture(cleaned, physical_page)
-        if not cleaned:
-            continue
-
-        prepared.append(
-            Document(
-                page_content=cleaned,
-                metadata={
-                    "source": pdf_path.name,
-                    "physical_page": physical_page,
-                    "pdf_page_index": physical_page - 1,
-                    "pdf_page_label": raw.metadata.get("page_label"),
-                },
-            )
-        )
     full_text = "\n".join(page.page_content for page in prepared)
     headings = list(
         re.finditer(r"^ARTICLE[ \t]+(\d+):", full_text, re.MULTILINE)
     )
+
+    if not headings:
+        raise ValueError(f"No article headings found in {pdf_path}")
 
     articles = []
     for index, heading in enumerate(headings):
