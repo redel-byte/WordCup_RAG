@@ -7,6 +7,4 @@ if TYPE_CHECKING:
 
 
 def search_articles(vector_store: "Chroma", query: str) -> list[Document]:
-    if not query.strip():
-        raise ValueError("Search query cannot be empty")
     return vector_store.similarity_search(query)
