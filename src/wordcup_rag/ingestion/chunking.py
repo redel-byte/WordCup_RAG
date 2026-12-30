@@ -11,6 +11,8 @@ from wordcup_rag.config.settings import (
 
 def chunk_paragraphs(documents: list[Document]) -> list[Document]:
     tokenizer = AutoTokenizer.from_pretrained(EMBEDDING_MODEL_NAME)
+    if CHUNK_MAX_TOKENS > tokenizer.model_max_length:
+        raise ValueError("Chunk budget exceeds the embedding model token limit")
     chunks = []
 
     for doc in documents:
@@ -29,6 +31,10 @@ def chunk_paragraphs(documents: list[Document]) -> list[Document]:
 
         for index, part in enumerate(splitter.split_documents([doc])):
             part.page_content = prefix + part.page_content
+            count = len(tokenizer.encode(part.page_content, add_special_tokens=True))
+            if count > CHUNK_MAX_TOKENS:
+                raise ValueError(f"Chunk exceeds token budget: {count} tokens")
+            part.metadata["token_count"] = count
             part.metadata["chunk_index"] = index
             chunks.append(part)
 
