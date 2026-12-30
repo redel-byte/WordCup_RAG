@@ -32,6 +32,7 @@ def create_vector_store(
         ids=ids,
         collection_name=collection_name,
         persist_directory=str(persist_directory),
+        collection_configuration={"hnsw": {"space": "cosine"}},
     )
     active_ids = set(ids)
     for source in {d.metadata["source"] for d in documents}:
