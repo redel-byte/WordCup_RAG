@@ -5,10 +5,10 @@ from typing import TYPE_CHECKING
 
 from langchain_core.documents import Document
 from wordcup_rag.config.settings import CHROMA_DB, COLLECTION_NAME
+from wordcup_rag.embeddings.embedding_model import create_embeddings
 
-if TYPE_CHECKING:
-    from langchain_chroma import Chroma
-    from langchain_core.embeddings import Embeddings
+from langchain_chroma import Chroma
+from langchain_core.embeddings import Embeddings
 
 
 def create_vector_store(
@@ -41,3 +41,11 @@ def create_vector_store(
         if stale_ids:
             store.delete(ids=stale_ids)
     return store
+
+def load_chroma_db():
+    return Chroma(
+    persist_directory=str(CHROMA_DB),
+    embedding_function=create_embeddings(),
+    collection_name=COLLECTION_NAME,
+    create_collection_if_not_exists=False,
+)

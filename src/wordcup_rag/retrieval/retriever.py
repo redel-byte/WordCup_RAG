@@ -6,5 +6,5 @@ if TYPE_CHECKING:
     from langchain_chroma import Chroma
 
 
-def search_articles(vector_store: "Chroma", query: str) -> list[Document]:
-    return vector_store.similarity_search(query)
+def search_articles(vector_store: "Chroma", query: str,top_k=5) -> list[Document]:
+    return vector_store.similarity_search(query,k=top_k)
