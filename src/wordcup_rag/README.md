@@ -24,7 +24,7 @@ article/semantic experiments. Old collections are not deleted. Use a separate
 collection when changing embedding models or vector dimensions.
 
 Chunk metadata includes article/clause identifiers, local chunk index, token
-count and body character offsets. Page/page_end identify the parent clause's
-page range, not the exact subchunk page. Offsets exclude the repeated title.
+count. Page/page_end identify the parent clause's
+page range, not the exact subchunk page.
 
 Generation and evaluation modules remain placeholders.
