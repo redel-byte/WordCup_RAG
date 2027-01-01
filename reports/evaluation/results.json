@@ -1,0 +1,1207 @@
+{
+  "configuration": {
+    "created_at": "2027-01-01T18:56:59.511621+00:00",
+    "ragas_version": "0.4.4",
+    "pdf_sha256": "bad4ea83cf1f51055598b0c12c3dab280a78777e08a623b9e9098508b4ecc8d9",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "dataset_sha256": "d5fdb442ee258e06d93817b59666f81cc92f0261435e854fac662c1fa655e66c",
+    "generation_model": "openai/gpt-oss-20b",
+    "judge_model": "openai/gpt-oss-20b",
+    "top_k": 5,
+    "max_cosine_distance": 0.25,
+    "judge_metrics_requested": true,
+    "retrieval_only": false,
+    "case_count": 15,
+    "collection_name": "fifa_regulations_clauses_cosine_v2",
+    "distance": "cosine"
+  },
+  "cases": [
+    {
+      "id": 1,
+      "user_input": "How often is the FIFA World Cup held?",
+      "reference": "Every four years.",
+      "articles": [
+        1
+      ],
+      "pages": [
+        8
+      ],
+      "clauses": [
+        "1.2"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 1: FIFA WORLD CUP™\n1.2 The FIFA World Cup takes place every four years. As a general rule, every\nassociation affiliated to FIFA may participate in the FIFA World Cup.",
+        "ARTICLE 1: FIFA WORLD CUP™\n1.5 The final competition (“FIFA World Cup 26”) is scheduled to be played from\n11 June to 19 July 2026.",
+        "ARTICLE 11: NUMBER OF TEAMS\n11.1 The FIFA Council fixed the number of teams taking part in the FIFA World\nCup 26 at 48, namely the host member associations’ representative teams of\nCanada, Mexico and the USA, and the 45 other teams that qualify from the\npreliminary competition."
+      ],
+      "retrieved_metadata": [
+        {
+          "page_end": 8,
+          "page": 8,
+          "token_count": 40,
+          "article_title": "ARTICLE 1: FIFA WORLD CUP™",
+          "article_number": 1,
+          "paragraph_number": "1.2",
+          "chunk_index": 0,
+          "source": "FWC26regulationsEN.pdf"
+        },
+        {
+          "article_number": 1,
+          "chunk_index": 0,
+          "token_count": 37,
+          "source": "FWC26regulationsEN.pdf",
+          "page": 8,
+          "paragraph_number": "1.5",
+          "article_title": "ARTICLE 1: FIFA WORLD CUP™",
+          "page_end": 8
+        },
+        {
+          "token_count": 58,
+          "source": "FWC26regulationsEN.pdf",
+          "page_end": 20,
+          "article_number": 11,
+          "chunk_index": 0,
+          "page": 20,
+          "article_title": "ARTICLE 11: NUMBER OF TEAMS",
+          "paragraph_number": "11.1"
+        }
+      ],
+      "distances": [
+        0.1537461280822754,
+        0.22522330284118652,
+        0.23907053470611572
+      ],
+      "flags": [
+        "generation_unavailable"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 1.0,
+        "annotated_chunk_precision": 0.3333333333333333
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 2,
+      "user_input": "Is participation in the FIFA World Cup free of charge?",
+      "reference": "Yes, participation is free of charge.",
+      "articles": [
+        1
+      ],
+      "pages": [
+        8
+      ],
+      "clauses": [
+        "1.3"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 1: FIFA WORLD CUP™\n1.3 Participation in the FIFA World Cup is free of charge.",
+        "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.7 If any Participating Member Association withdraws and/or is excluded from\nthe FIFA World Cup 26, FIFA shall decide on the matter at its sole discretion\nand take whatever action is deemed necessary. FIFA may decide to replace\nthe Participating Member Association in question with another association.",
+        "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.4 Any Participating Member Association that withdraws from the FIFA World\nCup 26 or whose behaviour is liable for a match not being played or being\nabandoned may be ordered by the FIFA Council to compensate FIFA, the\nLocal FIFA Subsidiary or any other Participating Member Association for any\nexpenses or damages incurred as a result of its behaviour including in respect\nof any additional payments made by FIFA to any replacement Participating\nMember Association. The association in question shall also forfeit any claim\nto financial remuneration from FIFA or the Local FIFA Subsidiary.",
+        "ARTICLE 38: COSTS BORNE BY FIFA\nFIFA shall bear the following:\na) a contribution towards the preparation costs incurred by the Participating\nMember Associations in accordance with a set tariff to be fixed in due course\nby FIFA.\nb) a contribution towards the costs of international business‑class return flights\nfor up to 50 Delegation Members from each Participating Member Association\nbetween a city to be designated by FIFA and the city of the official Team Base\nCamp in one of the host countries (unless otherwise authorised by FIFA).\nTo receive the contribution, Participating Member Associations are required\nto submit a cost estimate for the international air fare (business class)\nof their delegation of 50 people to FIFA. FIFA Travel Operations will then\nexamine the Participating Member Association’s estimate and confirm\nthe amount to be paid by FIFA. The amount to be refunded can only be\napproved once the Participating Member Association has sent copies of the\noriginal e‑tickets as well as the original invoice issued by the travel agency.\nc) a contribution towards the costs of board and lodging for up to 50 people\nfrom each Participating Member Association in accordance with a set tariff\nto be fixed in due course, starting five nights prior to each team’s first match\nand up to one night following the date of the team’s last match (elimination).\nAdditional details will be communicated in the Team Accommodation and\nMovement Policy;\nd) the rental cost of official training sites (Team Base Camp Training Site and\nVenue‑Specific Training Site) in accordance with the official use period to be\ndetermined in the Team Movement and Accommodation Policy and within\nthe pre‑defined package;\ne) prize money for the Participating Member Associations, the amounts of which\nshall be determined by FIFA;\nf) the costs incurred by match officials, referee assessors and FIFA Match\nCommissioners and other members of the FIFA delegation;\ng) doping control expenses;"
+      ],
+      "retrieved_metadata": [
+        {
+          "source": "FWC26regulationsEN.pdf",
+          "page": 8,
+          "article_number": 1,
+          "page_end": 8,
+          "chunk_index": 0,
+          "token_count": 23,
+          "article_title": "ARTICLE 1: FIFA WORLD CUP™",
+          "paragraph_number": "1.3"
+        },
+        {
+          "page": 14,
+          "source": "FWC26regulationsEN.pdf",
+          "paragraph_number": "6.7",
+          "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+          "chunk_index": 0,
+          "article_number": 6,
+          "token_count": 71,
+          "page_end": 14
+        },
+        {
+          "paragraph_number": "6.4",
+          "source": "FWC26regulationsEN.pdf",
+          "page": 13,
+          "chunk_index": 0,
+          "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+          "page_end": 13,
+          "token_count": 119,
+          "article_number": 6
+        },
+        {
+          "chunk_index": 0,
+          "page_end": 59,
+          "source": "FWC26regulationsEN.pdf",
+          "page": 59,
+          "article_number": 38,
+          "article_title": "ARTICLE 38: COSTS BORNE BY FIFA",
+          "paragraph_number": "unnumbered",
+          "token_count": 369
+        }
+      ],
+      "distances": [
+        0.07306796312332153,
+        0.23144543170928955,
+        0.23311662673950195,
+        0.23865735530853271
+      ],
+      "flags": [
+        "generation_unavailable"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 1.0,
+        "annotated_chunk_precision": 0.25
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 3,
+      "user_input": "How many teams participate in the final competition?",
+      "reference": "48 teams.",
+      "articles": [
+        11
+      ],
+      "pages": [
+        20
+      ],
+      "clauses": [
+        "11.1"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.2 The 48 teams taking part in the final competition will be divided into 12 groups\nof four teams.",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.5 The 12 teams finishing first and second in each group as well as the eight best\nteams among those finishing third will qualify for the round of 32.",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.1 The format of the final competition consists of a group stage, followed by the\nknockout stages with a round of 32, a round of 16, quarter‑finals, semi‑finals,\nthe match for third place and the final.",
+        "ARTICLE 11: NUMBER OF TEAMS\n11.2 FIFA shall form groups for the final competition by seeding and drawing lots\nwhilst taking sporting and geographical factors into consideration, as far as\npossible. Further details will be communicated by circular letter.",
+        "ARTICLE 11: NUMBER OF TEAMS\n11.1 The FIFA Council fixed the number of teams taking part in the FIFA World\nCup 26 at 48, namely the host member associations’ representative teams of\nCanada, Mexico and the USA, and the 45 other teams that qualify from the\npreliminary competition."
+      ],
+      "retrieved_metadata": [
+        {
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "paragraph_number": "12.2",
+          "page": 21,
+          "chunk_index": 0,
+          "source": "FWC26regulationsEN.pdf",
+          "page_end": 21,
+          "article_number": 12,
+          "token_count": 31
+        },
+        {
+          "source": "FWC26regulationsEN.pdf",
+          "article_number": 12,
+          "paragraph_number": "12.5",
+          "chunk_index": 0,
+          "token_count": 41,
+          "page_end": 23,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "page": 23
+        },
+        {
+          "page_end": 21,
+          "page": 21,
+          "chunk_index": 0,
+          "article_number": 12,
+          "token_count": 57,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "source": "FWC26regulationsEN.pdf",
+          "paragraph_number": "12.1"
+        },
+        {
+          "page_end": 20,
+          "token_count": 48,
+          "chunk_index": 0,
+          "article_number": 11,
+          "source": "FWC26regulationsEN.pdf",
+          "page": 20,
+          "article_title": "ARTICLE 11: NUMBER OF TEAMS",
+          "paragraph_number": "11.2"
+        },
+        {
+          "page": 20,
+          "article_number": 11,
+          "chunk_index": 0,
+          "paragraph_number": "11.1",
+          "token_count": 58,
+          "source": "FWC26regulationsEN.pdf",
+          "page_end": 20,
+          "article_title": "ARTICLE 11: NUMBER OF TEAMS"
+        }
+      ],
+      "distances": [
+        0.13262498378753662,
+        0.1874246597290039,
+        0.20616251230239868,
+        0.21060866117477417,
+        0.21830213069915771
+      ],
+      "flags": [
+        "generation_unavailable"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 1.0,
+        "annotated_chunk_precision": 0.2
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 4,
+      "user_input": "How many groups are formed during the group stage?",
+      "reference": "12 groups of four teams each.",
+      "articles": [
+        12
+      ],
+      "pages": [
+        21
+      ],
+      "clauses": [
+        "12.2"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.2 The 48 teams taking part in the final competition will be divided into 12 groups\nof four teams.",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.5 The 12 teams finishing first and second in each group as well as the eight best\nteams among those finishing third will qualify for the round of 32.",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.1 The format of the final competition consists of a group stage, followed by the\nknockout stages with a round of 32, a round of 16, quarter‑finals, semi‑finals,\nthe match for third place and the final.",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.6 The 32 teams that qualify from the group stage will contest the round of 32\nas follows:\nMatch no. Team A v. Team B Winner\n(1) M73 Runner‑up A (2A) v. Runner‑up B (2B) = Winner (1) M73 (W73)\n(2) M74 Winner E (1E) v. Best 3rd place of ABCDF = Winner (2) M74 (W74)\n(3) M75 Winner F (1F) v. Runner‑up C (2C) = Winner (3) M75 (W75)\n(4) M76 Winner C (1C) v. Runner‑up F (2F) = Winner (4) M76 (W76)\n(5) M77 Winner I (1I) v. Best 3rd place of CDFGH = Winner (5) M77 (W77)\n(6) M78 Runner‑up E (2E) v. Runner‑up I (2I) = Winner (6) M78 (W78)\n(7) M79 Winner A (1A) v. Best 3rd place of CEFHI = Winner (7) M79 (W79)\n(8) M80 Winner L (1L) v. Best 3rd place of EHIJK = Winner (8) M80 (W80)\n(9) M81 Winner D (1D) v. Best 3rd place of BEFIJ = Winner (9) M81 (W81)\n(10) M82 Winner G (1G) v. Best 3rd place of AEHIJ = Winner (10) M82 (W82)",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.4 The group matches will be played following the schedule below. Each team plays\neach of the other teams in the same group once, according to a league system\nwith three points for a win, one point for a draw and no points for a defeat.\nMATCH\nDAY 1\nMATCH\nDAY 2\nMATCH\nDAY 3\nA1 v. A2\nA3 v. A4\nA1 v. A3\nA4 v. A2\nA4 v. A1\nA2 v. A3\nB1 v. B2\nB3 v. B4\nB1 v. B3\nB4 v. B2\nB4 v. B1\nB2 v. B3\nC1 v. C2\nC3 v. C4\nC1 v. C3\nC4 v. C2\nC4 v. C1\nC2 v. C3\nD1 v. D2\nD3 v. D4\nD1 v. D3\nD4 v. D2\nD4 v. D1\nD2 v. D3\nE1 v. E2\nE3 v. E4\nE1 v. E3\nE4 v. E2\nE4 v. E1\nE2 v. E3\nF1 v. F2\nF3 v. F4\nF1 v. F3\nF4 v. F2\nF4 v. F1\nF2 v. F3\nG1 v. G2\nG3 v. G4\nG1 v. G3\nG4 v. G2\nG4 v. G1\nG2 v. G3\nH1 v. H2\nH3 v. H4\nH1 v. H3\nH4 v. H2\nH4 v. H1\nH2 v. H3\nI1 v. I2\nI3 v. I4\nI1 v. I3\nI4 v. I2\nI4 v. I1\nI2 v. I3\nJ1 v. J2"
+      ],
+      "retrieved_metadata": [
+        {
+          "article_number": 12,
+          "page": 21,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "chunk_index": 0,
+          "page_end": 21,
+          "paragraph_number": "12.2",
+          "source": "FWC26regulationsEN.pdf",
+          "token_count": 31
+        },
+        {
+          "source": "FWC26regulationsEN.pdf",
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "paragraph_number": "12.5",
+          "token_count": 41,
+          "page": 23,
+          "page_end": 23,
+          "chunk_index": 0,
+          "article_number": 12
+        },
+        {
+          "page": 21,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "article_number": 12,
+          "token_count": 57,
+          "source": "FWC26regulationsEN.pdf",
+          "chunk_index": 0,
+          "paragraph_number": "12.1",
+          "page_end": 21
+        },
+        {
+          "page": 23,
+          "token_count": 379,
+          "article_number": 12,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "chunk_index": 0,
+          "paragraph_number": "12.6",
+          "page_end": 24,
+          "source": "FWC26regulationsEN.pdf"
+        },
+        {
+          "chunk_index": 0,
+          "token_count": 382,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "paragraph_number": "12.4",
+          "page_end": 22,
+          "source": "FWC26regulationsEN.pdf",
+          "page": 22,
+          "article_number": 12
+        }
+      ],
+      "distances": [
+        0.1629093885421753,
+        0.20034551620483398,
+        0.20688605308532715,
+        0.2213507890701294,
+        0.23186016082763672
+      ],
+      "flags": [
+        "generation_unavailable"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 1.0,
+        "annotated_chunk_precision": 0.2
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 5,
+      "user_input": "How long is extra time in a knockout match?",
+      "reference": "30 minutes, split into two 15-minute periods.",
+      "articles": [
+        14
+      ],
+      "pages": [
+        28
+      ],
+      "clauses": [
+        "14.1"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT‑OUT)\n14.1 In the knockout stages, if a match is level at the end of normal playing time,\nextra time shall be played. Extra time shall consist of two 15‑minute periods,\nwith an interval of five minutes at the end of normal playing time, but not\nbetween the two periods of extra time. The players shall remain on the pitch\nduring both of these intervals.",
+        "ARTICLE 36: LAWS OF THE GAME\n36.9 Each match shall last 90 minutes, comprising two periods of 45 minutes.",
+        "ARTICLE 36: LAWS OF THE GAME\n36.5 Players are entitled to a 15‑minute interval at half‑time; a short drinks break\n(which should not exceed one minute) is permitted at the interval of half‑time in\nextra time. If a match goes into extra time, a break not exceeding five minutes\nis permitted before the first period of extra time begins.",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\nI1 v. I3\nI4 v. I2\nI4 v. I1\nI2 v. I3\nJ1 v. J2\nJ3 v. J4\nJ1 v. J3\nJ4 v. J2\nJ4 v. J1\nJ2 v. J3\nK1 v. K2\nK3 v. K4\nK1 v. K3\nK4 v. K2\nK4 v. K1\nK2 v. K3\nL1 v. L2\nL3 v. L4\nL1 v. L3\nL4 v. L2\nL4 v. L1\nL2 v. L3\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played.\nThe last two matches in each group shall have simultaneous kick‑off times on the\nsame day, unless stipulated otherwise by FIFA (e.g. in cases of force majeure)."
+      ],
+      "retrieved_metadata": [
+        {
+          "paragraph_number": "14.1",
+          "page": 28,
+          "source": "FWC26regulationsEN.pdf",
+          "article_title": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT‑OUT)",
+          "article_number": 14,
+          "page_end": 28,
+          "token_count": 90,
+          "chunk_index": 0
+        },
+        {
+          "article_title": "ARTICLE 36: LAWS OF THE GAME",
+          "chunk_index": 0,
+          "source": "FWC26regulationsEN.pdf",
+          "token_count": 26,
+          "page": 56,
+          "page_end": 56,
+          "article_number": 36,
+          "paragraph_number": "36.9"
+        },
+        {
+          "article_number": 36,
+          "article_title": "ARTICLE 36: LAWS OF THE GAME",
+          "page": 56,
+          "source": "FWC26regulationsEN.pdf",
+          "paragraph_number": "36.5",
+          "token_count": 76,
+          "chunk_index": 0,
+          "page_end": 56
+        },
+        {
+          "chunk_index": 1,
+          "article_number": 12,
+          "token_count": 199,
+          "page_end": 22,
+          "paragraph_number": "12.4",
+          "page": 22,
+          "source": "FWC26regulationsEN.pdf",
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES"
+        }
+      ],
+      "distances": [
+        0.11502432823181152,
+        0.20712006092071533,
+        0.21449685096740723,
+        0.2486586570739746
+      ],
+      "flags": [
+        "generation_unavailable"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 1.0,
+        "annotated_chunk_precision": 0.25
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 6,
+      "user_input": "What happens if a knockout match remains tied after extra time?",
+      "reference": "A penalty shoot-out determines the winner according to the Laws of the Game.",
+      "articles": [
+        14
+      ],
+      "pages": [
+        28
+      ],
+      "clauses": [
+        "14.2"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT‑OUT)\n14.1 In the knockout stages, if a match is level at the end of normal playing time,\nextra time shall be played. Extra time shall consist of two 15‑minute periods,\nwith an interval of five minutes at the end of normal playing time, but not\nbetween the two periods of extra time. The players shall remain on the pitch\nduring both of these intervals.",
+        "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT‑OUT)\n14.2 If the score is still level at the end of extra time, penalties (penalty shoot‑out)\nshall be taken to determine the winner, in accordance with the procedure\nspecified in the Laws of the Game.",
+        "ARTICLE 36: LAWS OF THE GAME\n36.9 Each match shall last 90 minutes, comprising two periods of 45 minutes.",
+        "ARTICLE 36: LAWS OF THE GAME\n36.5 Players are entitled to a 15‑minute interval at half‑time; a short drinks break\n(which should not exceed one minute) is permitted at the interval of half‑time in\nextra time. If a match goes into extra time, a break not exceeding five minutes\nis permitted before the first period of extra time begins."
+      ],
+      "retrieved_metadata": [
+        {
+          "page": 28,
+          "source": "FWC26regulationsEN.pdf",
+          "page_end": 28,
+          "token_count": 90,
+          "chunk_index": 0,
+          "article_number": 14,
+          "paragraph_number": "14.1",
+          "article_title": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT‑OUT)"
+        },
+        {
+          "chunk_index": 0,
+          "source": "FWC26regulationsEN.pdf",
+          "paragraph_number": "14.2",
+          "page": 28,
+          "token_count": 59,
+          "article_title": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT‑OUT)",
+          "page_end": 28,
+          "article_number": 14
+        },
+        {
+          "page_end": 56,
+          "source": "FWC26regulationsEN.pdf",
+          "paragraph_number": "36.9",
+          "page": 56,
+          "article_title": "ARTICLE 36: LAWS OF THE GAME",
+          "chunk_index": 0,
+          "article_number": 36,
+          "token_count": 26
+        },
+        {
+          "source": "FWC26regulationsEN.pdf",
+          "chunk_index": 0,
+          "page": 56,
+          "article_number": 36,
+          "paragraph_number": "36.5",
+          "token_count": 76,
+          "page_end": 56,
+          "article_title": "ARTICLE 36: LAWS OF THE GAME"
+        }
+      ],
+      "distances": [
+        0.17065179347991943,
+        0.22066855430603027,
+        0.24907231330871582,
+        0.2497488260269165
+      ],
+      "flags": [
+        "generation_unavailable"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 1.0,
+        "annotated_chunk_precision": 0.25
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 7,
+      "user_input": "Which teams qualify for the round of 32 from the group stage?",
+      "reference": "The first- and second-placed teams in each group and the eight highest-ranked third-placed teams qualify.",
+      "articles": [
+        12
+      ],
+      "pages": [
+        23
+      ],
+      "clauses": [
+        "12.5"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.5 The 12 teams finishing first and second in each group as well as the eight best\nteams among those finishing third will qualify for the round of 32.",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.6 The 32 teams that qualify from the group stage will contest the round of 32\nas follows:\nMatch no. Team A v. Team B Winner\n(1) M73 Runner‑up A (2A) v. Runner‑up B (2B) = Winner (1) M73 (W73)\n(2) M74 Winner E (1E) v. Best 3rd place of ABCDF = Winner (2) M74 (W74)\n(3) M75 Winner F (1F) v. Runner‑up C (2C) = Winner (3) M75 (W75)\n(4) M76 Winner C (1C) v. Runner‑up F (2F) = Winner (4) M76 (W76)\n(5) M77 Winner I (1I) v. Best 3rd place of CDFGH = Winner (5) M77 (W77)\n(6) M78 Runner‑up E (2E) v. Runner‑up I (2I) = Winner (6) M78 (W78)\n(7) M79 Winner A (1A) v. Best 3rd place of CEFHI = Winner (7) M79 (W79)\n(8) M80 Winner L (1L) v. Best 3rd place of EHIJK = Winner (8) M80 (W80)\n(9) M81 Winner D (1D) v. Best 3rd place of BEFIJ = Winner (9) M81 (W81)\n(10) M82 Winner G (1G) v. Best 3rd place of AEHIJ = Winner (10) M82 (W82)",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.7 The 16 teams that qualify from the round of 32 will contest the round of 16\nas follows:\nMatch no. Team A v. Team B Winner\n(17) M89 (2) Winner M74 (W74) v. (5) Winner M77 (W77) = Winner (17) M89 (W89)\n(18) M90 (1) Winner M73 (W73) v. (3) Winner M75 (W75) = Winner (18) M90 (W90)\n(19) M91 (4) Winner M76 (W76) v. (6) Winner M78 (W78) = Winner (19) M91 (W91)\n(20) M92 (7) Winner M79 (W79) v. (8) Winner M80 (W80) = Winner (20) M92 (W92)\n(21) M93 (11) Winner M83 (W83) v. (12) Winner M84 (W84) = Winner (21) M93 (W93)\n(22) M94 (9) Winner M81 (W81) v. (10) Winner M82 (W82) = Winner (22) M94 (W94)\n(23) M95 (14) Winner M86 (W86) v. (16) Winner M88 (W88) = Winner (23) M95 (W95)",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.8 The eight teams that qualify from the round of 16 will contest the quarter‑finals\nas follows:\nMatch no. Team A v. Team B Winner\n(A) M97 (17) Winner M89 v. (18) Winner M90 = Winner (A) M97 (W97)\n(B) M98 (21) Winner M93 v. (22) Winner M94 = Winner (B) M98 (W98)\n(C) M99 (19) Winner M91 v. (20) Winner M92 = Winner (C) M99 (W99)\n(D) M100 (23) Winner M95 v. (24) Winner M96 = Winner (D) M100 (W100)\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played."
+      ],
+      "retrieved_metadata": [
+        {
+          "source": "FWC26regulationsEN.pdf",
+          "article_number": 12,
+          "token_count": 41,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "page_end": 23,
+          "page": 23,
+          "chunk_index": 0,
+          "paragraph_number": "12.5"
+        },
+        {
+          "paragraph_number": "12.6",
+          "article_number": 12,
+          "source": "FWC26regulationsEN.pdf",
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "page": 23,
+          "chunk_index": 0,
+          "token_count": 379,
+          "page_end": 24
+        },
+        {
+          "page_end": 24,
+          "source": "FWC26regulationsEN.pdf",
+          "chunk_index": 0,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "article_number": 12,
+          "page": 24,
+          "paragraph_number": "12.7",
+          "token_count": 347
+        },
+        {
+          "paragraph_number": "12.8",
+          "page_end": 25,
+          "article_number": 12,
+          "page": 25,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "token_count": 197,
+          "chunk_index": 0,
+          "source": "FWC26regulationsEN.pdf"
+        }
+      ],
+      "distances": [
+        0.1770983338356018,
+        0.1952858567237854,
+        0.217726469039917,
+        0.23796558380126953
+      ],
+      "flags": [
+        "generation_unavailable"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 1.0,
+        "annotated_chunk_precision": 0.25
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 8,
+      "user_input": "How are disciplinary infringements handled?",
+      "reference": "They are handled under the FIFA Disciplinary Code in force and relevant circulars and directives.",
+      "articles": [
+        7
+      ],
+      "pages": [
+        16
+      ],
+      "clauses": [
+        "7.1"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 7: DISCIPLINARY MATTERS\n7.1 Disciplinary infringements are dealt with in compliance with the FIFA\nDisciplinary Code in force as well as with all relevant circulars and directives,\nwith which the Participating Member Associations and Delegation Members\nundertake to comply."
+      ],
+      "retrieved_metadata": [
+        {
+          "paragraph_number": "7.1",
+          "article_title": "ARTICLE 7: DISCIPLINARY MATTERS",
+          "page_end": 16,
+          "token_count": 50,
+          "article_number": 7,
+          "chunk_index": 0,
+          "source": "FWC26regulationsEN.pdf",
+          "page": 16
+        }
+      ],
+      "distances": [
+        0.2351820468902588
+      ],
+      "flags": [
+        "generation_unavailable"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 1.0,
+        "annotated_chunk_precision": 1.0
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 9,
+      "user_input": "Can participating member associations take competition disputes to ordinary courts?",
+      "reference": "No. FIFA has exclusive jurisdiction. After exhausting internal FIFA channels, the sole legal recourse is the Court of Arbitration for Sport, unless excluded by the FIFA Statutes or applicable FIFA regulations.",
+      "articles": [
+        8
+      ],
+      "pages": [
+        16
+      ],
+      "clauses": [
+        "8.2",
+        "8.3"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 8: DISPUTE RESOLUTION\n8.2 As provided for in the FIFA Statutes, Participating Member Associations and\ntheir Delegation Members may not take disputes to an ordinary court of law\nbut to the exclusive jurisdiction of FIFA."
+      ],
+      "retrieved_metadata": [
+        {
+          "article_title": "ARTICLE 8: DISPUTE RESOLUTION",
+          "token_count": 43,
+          "paragraph_number": "8.2",
+          "page": 16,
+          "chunk_index": 0,
+          "source": "FWC26regulationsEN.pdf",
+          "page_end": 16,
+          "article_number": 8
+        }
+      ],
+      "distances": [
+        0.19559639692306519
+      ],
+      "flags": [
+        "generation_unavailable",
+        "retrieval_missed_gold_clauses"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 0.5,
+        "annotated_chunk_precision": 1.0
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 10,
+      "user_input": "Who organises the preliminary competition?",
+      "reference": "FIFA, in collaboration with the confederations.",
+      "articles": [
+        2
+      ],
+      "pages": [
+        9
+      ],
+      "clauses": [
+        "2.1"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 2: PRELIMINARY COMPETITION\n2.1 The preliminary competition shall be organised by FIFA in collaboration with\nthe confederations. The confederations have established a competition format,\nwhich received the required approval from FIFA.",
+        "ARTICLE 2: PRELIMINARY COMPETITION\n2.2 On entering the preliminary competition, each member association:\na) acknowledges and agrees that all administrative matters related to the\npreliminary competition shall be dealt with by the respective confederation\nin compliance with the regulations submitted, and FIFA will only intervene\nif a confederation requests FIFA’s assistance in those matters; and\nb) undertakes to observe the principles of fair play.",
+        "ARTICLE 2: PRELIMINARY COMPETITION\n2.4 In the event that any of the confederations’ preliminary competitions are not held\nor completed in a manner that determines which member association(s) qualify\nfor the final competition (due to cancellation, postponement, abandonment\nor otherwise), FIFA shall decide, after consultation with the applicable\nconfederation, the member association(s) based within the territorial region\nof the confederation as the participating member association(s).\nThe confederation shall base its proposal strictly on the sporting merits of the\nmember association(s) and shall provide a written report to FIFA explaining\nthe reasons for proposing the member association(s) when seeking FIFA’s\napproval. In the event that FIFA does not approve the confederation’s proposed\nmember association(s), the confederation shall propose an alternative member\nassociation(s) for FIFA’s approval."
+      ],
+      "retrieved_metadata": [
+        {
+          "chunk_index": 0,
+          "paragraph_number": "2.1",
+          "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+          "article_number": 2,
+          "page_end": 9,
+          "source": "FWC26regulationsEN.pdf",
+          "token_count": 42,
+          "page": 9
+        },
+        {
+          "article_number": 2,
+          "source": "FWC26regulationsEN.pdf",
+          "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+          "paragraph_number": "2.2",
+          "chunk_index": 0,
+          "page_end": 9,
+          "token_count": 79,
+          "page": 9
+        },
+        {
+          "chunk_index": 0,
+          "token_count": 171,
+          "page_end": 9,
+          "page": 9,
+          "source": "FWC26regulationsEN.pdf",
+          "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+          "paragraph_number": "2.4",
+          "article_number": 2
+        }
+      ],
+      "distances": [
+        0.14953744411468506,
+        0.21839654445648193,
+        0.23205053806304932
+      ],
+      "flags": [
+        "generation_unavailable"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 1.0,
+        "annotated_chunk_precision": 0.3333333333333333
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 11,
+      "user_input": "What are the two stages of the FIFA World Cup, and who organises the preliminary stage?",
+      "reference": "The preliminary competition and the final competition. FIFA organises the preliminary competition in collaboration with the confederations.",
+      "articles": [
+        1,
+        2
+      ],
+      "pages": [
+        8,
+        9
+      ],
+      "clauses": [
+        "1.4",
+        "2.1"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 1: FIFA WORLD CUP™\n1.4 The FIFA World Cup 26™ consists of a preliminary competition and a final\ncompetition.",
+        "ARTICLE 2: PRELIMINARY COMPETITION\n2.1 The preliminary competition shall be organised by FIFA in collaboration with\nthe confederations. The confederations have established a competition format,\nwhich received the required approval from FIFA.",
+        "ARTICLE 2: PRELIMINARY COMPETITION\n2.3 The FIFA World Cup 26™ Play‑Off Tournament (“Play‑Off Tournament”) is\nconsidered to be part of the preliminary competition. It is scheduled to be\nplayed within an existing window of the Men’s International Match Calendar\n(23 to 31 March 2026). The Regulations for the FIFA World Cup 26™ Play‑Off\nTournament are published by FIFA.",
+        "ARTICLE 1: FIFA WORLD CUP™\n1.1 The FIFA World Cup™ is a FIFA competition embodied in the FIFA Statutes."
+      ],
+      "retrieved_metadata": [
+        {
+          "article_number": 1,
+          "token_count": 28,
+          "chunk_index": 0,
+          "article_title": "ARTICLE 1: FIFA WORLD CUP™",
+          "page_end": 8,
+          "paragraph_number": "1.4",
+          "page": 8,
+          "source": "FWC26regulationsEN.pdf"
+        },
+        {
+          "page_end": 9,
+          "source": "FWC26regulationsEN.pdf",
+          "paragraph_number": "2.1",
+          "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+          "article_number": 2,
+          "chunk_index": 0,
+          "token_count": 42,
+          "page": 9
+        },
+        {
+          "source": "FWC26regulationsEN.pdf",
+          "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+          "chunk_index": 0,
+          "token_count": 83,
+          "paragraph_number": "2.3",
+          "page_end": 9,
+          "article_number": 2,
+          "page": 9
+        },
+        {
+          "page_end": 8,
+          "article_number": 1,
+          "article_title": "ARTICLE 1: FIFA WORLD CUP™",
+          "paragraph_number": "1.1",
+          "chunk_index": 0,
+          "page": 8,
+          "token_count": 27,
+          "source": "FWC26regulationsEN.pdf"
+        }
+      ],
+      "distances": [
+        0.19503271579742432,
+        0.19703048467636108,
+        0.21023404598236084,
+        0.24388468265533447
+      ],
+      "flags": [
+        "generation_unavailable"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 1.0,
+        "annotated_chunk_precision": 0.5
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 12,
+      "user_input": "How does a third-placed team advance to the knockout stage, and how is a tied knockout match resolved?",
+      "reference": "A third-placed team must be among the eight best third-placed teams. If a knockout match is tied after normal time, two 15-minute periods of extra time are played; if still tied, a penalty shoot-out determines the winner.",
+      "articles": [
+        12,
+        14
+      ],
+      "pages": [
+        23,
+        28
+      ],
+      "clauses": [
+        "12.5",
+        "14.1",
+        "14.2"
+      ],
+      "answerable": true,
+      "answer": null,
+      "refused": null,
+      "sources": [],
+      "retrieved_contexts": [
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.10 The two runners‑up of the semi‑finals will contest the play‑off for third place,\nas follows:\nMatch no. Team A v. Team B Winner\nM103 Runner‑up SF1 (M101) v. Runner‑up SF2 (M102) = Winner M103 Winner of play‑off for third place",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n(11) M83 Runner‑up K (2K) v. Runner‑up L (2L) = Winner (11) M83 (W83)\n(12) M84 Winner H (1H) v. Runner‑up J (2J) = Winner (12) M84 (W84)\n(13) M85 Winner B (1B) v. Best 3rd place of EFGIJ = Winner (13) M85 (W85)\n(14) M86 Winner J (1J) v. Runner‑up H (2H) = Winner (14) M86 (W86)\n(15) M87 Winner K (1K) v. Best 3rd place of DEIJL = Winner (15) M87 (W87)\n(16) M88 Runner‑up D (2D) v. Runner‑up G (2G) = Winner (16) M88 (W88)\nNote: the above configuration of matches for the round of 32 does not\nnecessarily represent the chronological order in which the matches will be\nplayed as teams from the same group shall not meet each other in the round\nof 32.\nAnnexe C of these Regulations includes the 495 different possible combinations\nof the eight best‑ranked third‑placed teams and their next match‑up for the\nround of 32, at the completion of the group stage.",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.1 The format of the final competition consists of a group stage, followed by the\nknockout stages with a round of 32, a round of 16, quarter‑finals, semi‑finals,\nthe match for third place and the final.",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.4 The group matches will be played following the schedule below. Each team plays\neach of the other teams in the same group once, according to a league system\nwith three points for a win, one point for a draw and no points for a defeat.\nMATCH\nDAY 1\nMATCH\nDAY 2\nMATCH\nDAY 3\nA1 v. A2\nA3 v. A4\nA1 v. A3\nA4 v. A2\nA4 v. A1\nA2 v. A3\nB1 v. B2\nB3 v. B4\nB1 v. B3\nB4 v. B2\nB4 v. B1\nB2 v. B3\nC1 v. C2\nC3 v. C4\nC1 v. C3\nC4 v. C2\nC4 v. C1\nC2 v. C3\nD1 v. D2\nD3 v. D4\nD1 v. D3\nD4 v. D2\nD4 v. D1\nD2 v. D3\nE1 v. E2\nE3 v. E4\nE1 v. E3\nE4 v. E2\nE4 v. E1\nE2 v. E3\nF1 v. F2\nF3 v. F4\nF1 v. F3\nF4 v. F2\nF4 v. F1\nF2 v. F3\nG1 v. G2\nG3 v. G4\nG1 v. G3\nG4 v. G2\nG4 v. G1\nG2 v. G3\nH1 v. H2\nH3 v. H4\nH1 v. H3\nH4 v. H2\nH4 v. H1\nH2 v. H3\nI1 v. I2\nI3 v. I4\nI1 v. I3\nI4 v. I2\nI4 v. I1\nI2 v. I3\nJ1 v. J2",
+        "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.5 The 12 teams finishing first and second in each group as well as the eight best\nteams among those finishing third will qualify for the round of 32."
+      ],
+      "retrieved_metadata": [
+        {
+          "page_end": 25,
+          "chunk_index": 0,
+          "token_count": 82,
+          "paragraph_number": "12.10",
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "article_number": 12,
+          "page": 25,
+          "source": "FWC26regulationsEN.pdf"
+        },
+        {
+          "source": "FWC26regulationsEN.pdf",
+          "token_count": 299,
+          "page_end": 24,
+          "chunk_index": 1,
+          "paragraph_number": "12.6",
+          "page": 23,
+          "article_number": 12,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES"
+        },
+        {
+          "source": "FWC26regulationsEN.pdf",
+          "paragraph_number": "12.1",
+          "token_count": 57,
+          "chunk_index": 0,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "page_end": 21,
+          "page": 21,
+          "article_number": 12
+        },
+        {
+          "token_count": 382,
+          "source": "FWC26regulationsEN.pdf",
+          "chunk_index": 0,
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "article_number": 12,
+          "page": 22,
+          "page_end": 22,
+          "paragraph_number": "12.4"
+        },
+        {
+          "source": "FWC26regulationsEN.pdf",
+          "paragraph_number": "12.5",
+          "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+          "article_number": 12,
+          "page": 23,
+          "page_end": 23,
+          "chunk_index": 0,
+          "token_count": 41
+        }
+      ],
+      "distances": [
+        0.1970173716545105,
+        0.19859528541564941,
+        0.20661133527755737,
+        0.21081453561782837,
+        0.2115854024887085
+      ],
+      "flags": [
+        "generation_unavailable",
+        "retrieval_missed_gold_clauses"
+      ],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": 0.3333333333333333,
+        "annotated_chunk_precision": 0.2
+      },
+      "metric_status": {
+        "context_precision": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "context_recall": "shared Groq credential unavailable: AuthenticationError (HTTP 401)",
+        "faithfulness": "generation unavailable",
+        "answer_relevancy": "generation unavailable",
+        "answer_correctness": "generation unavailable"
+      },
+      "generation_error": "AuthenticationError (HTTP 401)"
+    },
+    {
+      "id": 13,
+      "user_input": "Who will win the FIFA World Cup 2030?",
+      "reference": "I cannot answer based on the provided regulations.",
+      "articles": [],
+      "pages": [],
+      "clauses": [],
+      "answerable": false,
+      "answer": "The provided documents do not contain sufficient information to answer this question.",
+      "refused": true,
+      "sources": [],
+      "retrieved_contexts": [],
+      "retrieved_metadata": [],
+      "distances": [],
+      "flags": [],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": null,
+        "annotated_chunk_precision": null
+      },
+      "metric_status": {
+        "context_precision": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "context_recall": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "faithfulness": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "answer_relevancy": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "answer_correctness": "not applicable: out-of-corpus refusal case; inspect response manually"
+      }
+    },
+    {
+      "id": 14,
+      "user_input": "What is Lionel Messi's annual club salary?",
+      "reference": "I cannot answer based on the provided regulations.",
+      "articles": [],
+      "pages": [],
+      "clauses": [],
+      "answerable": false,
+      "answer": "The provided documents do not contain sufficient information to answer this question.",
+      "refused": true,
+      "sources": [],
+      "retrieved_contexts": [],
+      "retrieved_metadata": [],
+      "distances": [],
+      "flags": [],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": null,
+        "annotated_chunk_precision": null
+      },
+      "metric_status": {
+        "context_precision": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "context_recall": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "faithfulness": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "answer_relevancy": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "answer_correctness": "not applicable: out-of-corpus refusal case; inspect response manually"
+      }
+    },
+    {
+      "id": 15,
+      "user_input": "What is the weather forecast for the opening match?",
+      "reference": "I cannot answer based on the provided regulations.",
+      "articles": [],
+      "pages": [],
+      "clauses": [],
+      "answerable": false,
+      "answer": "The provided documents do not contain sufficient information to answer this question.",
+      "refused": true,
+      "sources": [],
+      "retrieved_contexts": [],
+      "retrieved_metadata": [],
+      "distances": [],
+      "flags": [],
+      "scores": {
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "answer_correctness": null,
+        "annotated_clause_recall": null,
+        "annotated_chunk_precision": null
+      },
+      "metric_status": {
+        "context_precision": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "context_recall": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "faithfulness": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "answer_relevancy": "not applicable: out-of-corpus refusal case; inspect response manually",
+        "answer_correctness": "not applicable: out-of-corpus refusal case; inspect response manually"
+      }
+    }
+  ],
+  "summary": {
+    "context_precision": {
+      "mean": null,
+      "scored_cases": 0,
+      "unscored_cases": 15
+    },
+    "context_recall": {
+      "mean": null,
+      "scored_cases": 0,
+      "unscored_cases": 15
+    },
+    "faithfulness": {
+      "mean": null,
+      "scored_cases": 0,
+      "unscored_cases": 15
+    },
+    "answer_relevancy": {
+      "mean": null,
+      "scored_cases": 0,
+      "unscored_cases": 15
+    },
+    "answer_correctness": {
+      "mean": null,
+      "scored_cases": 0,
+      "unscored_cases": 15
+    },
+    "annotated_clause_recall": {
+      "mean": 0.9027777777777778,
+      "scored_cases": 12,
+      "unscored_cases": 3
+    },
+    "annotated_chunk_precision": {
+      "mean": 0.3972222222222222,
+      "scored_cases": 12,
+      "unscored_cases": 3
+    }
+  }
+}

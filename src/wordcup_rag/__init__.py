@@ -1,2 +1,6 @@
-def main() -> None:
-    print("Hello from wordcup-rag!")
+"""WorldCup regulations RAG."""
+
+
+def main():
+    from wordcup_rag.cli import main as cli_main
+    return cli_main()
