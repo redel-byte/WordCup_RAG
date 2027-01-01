@@ -26,14 +26,15 @@ def create_vector_store(
         [d.page_content, d.metadata], sort_keys=True, ensure_ascii=False,
     ).encode("utf-8")).hexdigest() for d in documents]
 
-    store = Chroma.from_documents(
-        documents=documents,
-        embedding=embeddings,
-        ids=ids,
+    store = Chroma(
+        embedding_function=embeddings,
         collection_name=collection_name,
         persist_directory=str(persist_directory),
         collection_configuration={"hnsw": {"space": "cosine"}},
     )
+    if store._collection.configuration["hnsw"]["space"] != "cosine":
+        raise ValueError("Existing collection uses another distance. Choose a fresh collection name.")
+    store.add_documents(documents=documents, ids=ids)
     active_ids = set(ids)
     for source in {d.metadata["source"] for d in documents}:
         old_ids = store.get(where={"source": source}, include=[])["ids"]
@@ -42,10 +43,17 @@ def create_vector_store(
             store.delete(ids=stale_ids)
     return store
 
-def load_chroma_db():
-    return Chroma(
-    persist_directory=str(CHROMA_DB),
-    embedding_function=create_embeddings(),
-    collection_name=COLLECTION_NAME,
-    create_collection_if_not_exists=False,
-)
+def load_chroma_db(persist_directory: Path = CHROMA_DB,
+                   collection_name: str = COLLECTION_NAME, embeddings=None):
+    """Open an existing collection; never create an empty one by accident."""
+    if embeddings is None:
+        embeddings = create_embeddings()
+    store = Chroma(
+        persist_directory=str(persist_directory),
+        embedding_function=embeddings,
+        collection_name=collection_name,
+        create_collection_if_not_exists=False,
+    )
+    if store._collection.configuration["hnsw"]["space"] != "cosine":
+        raise ValueError("Existing collection is not cosine. Index a fresh cosine collection.")
+    return store

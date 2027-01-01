@@ -1,0 +1,2386 @@
+{
+  "metric_convention": "cosine distance, lower is closer; keep distance <= threshold",
+  "collection_configuration": {
+    "hnsw": {
+      "space": "cosine",
+      "ef_construction": 100,
+      "ef_search": 100,
+      "max_neighbors": 16,
+      "resize_factor": 1.2,
+      "sync_threshold": 1000
+    },
+    "spann": null,
+    "embedding_function": null
+  },
+  "development_cases": 15,
+  "warning": "Development calibration on the benchmark, not held-out validation. Gold clauses are not exhaustive relevance labels.",
+  "comparisons": [
+    {
+      "top_k": 3,
+      "threshold": null,
+      "annotated_clause_recall": 0.7916666666666666,
+      "annotated_chunk_precision": 0.3055555555555555,
+      "positive_questions_without_context": 0,
+      "negative_questions_with_context": 3
+    },
+    {
+      "top_k": 3,
+      "threshold": 0.2,
+      "annotated_clause_recall": 0.625,
+      "annotated_chunk_precision": 0.625,
+      "positive_questions_without_context": 1,
+      "negative_questions_with_context": 0
+    },
+    {
+      "top_k": 3,
+      "threshold": 0.25,
+      "annotated_clause_recall": 0.7916666666666666,
+      "annotated_chunk_precision": 0.41666666666666663,
+      "positive_questions_without_context": 0,
+      "negative_questions_with_context": 0
+    },
+    {
+      "top_k": 3,
+      "threshold": 0.3,
+      "annotated_clause_recall": 0.7916666666666666,
+      "annotated_chunk_precision": 0.3194444444444444,
+      "positive_questions_without_context": 0,
+      "negative_questions_with_context": 1
+    },
+    {
+      "top_k": 5,
+      "threshold": null,
+      "annotated_clause_recall": 0.9444444444444444,
+      "annotated_chunk_precision": 0.23333333333333334,
+      "positive_questions_without_context": 0,
+      "negative_questions_with_context": 3
+    },
+    {
+      "top_k": 5,
+      "threshold": 0.2,
+      "annotated_clause_recall": 0.625,
+      "annotated_chunk_precision": 0.625,
+      "positive_questions_without_context": 1,
+      "negative_questions_with_context": 0
+    },
+    {
+      "top_k": 5,
+      "threshold": 0.25,
+      "annotated_clause_recall": 0.9027777777777778,
+      "annotated_chunk_precision": 0.3972222222222222,
+      "positive_questions_without_context": 0,
+      "negative_questions_with_context": 0
+    },
+    {
+      "top_k": 5,
+      "threshold": 0.3,
+      "annotated_clause_recall": 0.9444444444444444,
+      "annotated_chunk_precision": 0.26666666666666666,
+      "positive_questions_without_context": 0,
+      "negative_questions_with_context": 1
+    },
+    {
+      "top_k": 8,
+      "threshold": null,
+      "annotated_clause_recall": 0.9444444444444444,
+      "annotated_chunk_precision": 0.14583333333333334,
+      "positive_questions_without_context": 0,
+      "negative_questions_with_context": 3
+    },
+    {
+      "top_k": 8,
+      "threshold": 0.2,
+      "annotated_clause_recall": 0.625,
+      "annotated_chunk_precision": 0.625,
+      "positive_questions_without_context": 1,
+      "negative_questions_with_context": 0
+    },
+    {
+      "top_k": 8,
+      "threshold": 0.25,
+      "annotated_clause_recall": 0.9027777777777778,
+      "annotated_chunk_precision": 0.38472222222222224,
+      "positive_questions_without_context": 0,
+      "negative_questions_with_context": 0
+    },
+    {
+      "top_k": 8,
+      "threshold": 0.3,
+      "annotated_clause_recall": 0.9444444444444444,
+      "annotated_chunk_precision": 0.20416666666666666,
+      "positive_questions_without_context": 0,
+      "negative_questions_with_context": 1
+    }
+  ],
+  "decision": "Default top_k=5 is a compromise between clause coverage and noise. Distance <=0.25 rejects the three development negatives; inspect lost support on multi-clause questions. LLM must still reject insufficient evidence.",
+  "examples": [
+    {
+      "id": 1,
+      "question": "How often is the FIFA World Cup held?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.1537461280822754,
+          "metadata": {
+            "paragraph_number": "1.2",
+            "article_number": 1,
+            "chunk_index": 0,
+            "page_end": 8,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 8,
+            "token_count": 40,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122"
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.2 The FIFA World Cup takes place every four years. As a general rule, every\nassociation affiliated to FIFA may participate in the FIFA World Cup."
+        },
+        {
+          "distance": 0.22522330284118652,
+          "metadata": {
+            "page": 8,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "paragraph_number": "1.5",
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 8,
+            "article_number": 1,
+            "token_count": 37
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.5 The final competition (\u201cFIFA World Cup 26\u201d) is scheduled to be played from\n11 June to 19 July 2026."
+        },
+        {
+          "distance": 0.23907053470611572,
+          "metadata": {
+            "chunk_index": 0,
+            "paragraph_number": "11.1",
+            "article_number": 11,
+            "article_title": "ARTICLE 11: NUMBER OF TEAMS",
+            "source": "FWC26regulationsEN.pdf",
+            "page": 20,
+            "token_count": 58,
+            "page_end": 20
+          },
+          "text": "ARTICLE 11: NUMBER OF TEAMS\n11.1 The FIFA Council fixed the number of teams taking part in the FIFA World\nCup 26 at 48, namely the host member associations\u2019 representative teams of\nCanada, Mexico and the USA, and the 45 other teams that qualify from the\npreliminary competition."
+        },
+        {
+          "distance": 0.2552037835121155,
+          "metadata": {
+            "page_end": 14,
+            "paragraph_number": "6.9",
+            "token_count": 71,
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "article_number": 6,
+            "page": 14,
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.9 FIFA has the right to cancel, reschedule or relocate one or more matches (or the\nentire FIFA World Cup 26) for any reason at its sole discretion, including as a\nresult of force majeure or due to health, safety or security concerns."
+        },
+        {
+          "distance": 0.255351185798645,
+          "metadata": {
+            "article_number": 1,
+            "token_count": 72,
+            "page": 8,
+            "page_end": 8,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "1.8"
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.8 The FIFA Statutes and all FIFA regulations in force shall apply to and be binding\non all parties participating and involved in the preparation, organisation and\nhosting of the FIFA World Cup 26. Any reference in these Regulations to the\nFIFA Statutes and regulations refers to the FIFA Statutes and regulations valid\nat the time of application."
+        },
+        {
+          "distance": 0.2556307911872864,
+          "metadata": {
+            "article_number": 1,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 8,
+            "token_count": 28,
+            "page": 8,
+            "paragraph_number": "1.4",
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122"
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.4 The FIFA World Cup 26\u2122 consists of a preliminary competition and a final\ncompetition."
+        },
+        {
+          "distance": 0.2572115659713745,
+          "metadata": {
+            "page": 8,
+            "article_number": 1,
+            "page_end": 8,
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "token_count": 27,
+            "paragraph_number": "1.1",
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122"
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.1 The FIFA World Cup\u2122 is a FIFA competition embodied in the FIFA Statutes."
+        },
+        {
+          "distance": 0.26523029804229736,
+          "metadata": {
+            "page_end": 30,
+            "article_number": 16,
+            "article_title": "ARTICLE 16: VENUES, DATES AND KICK\u2011OFF TIMES",
+            "token_count": 81,
+            "paragraph_number": "16.2",
+            "chunk_index": 0,
+            "page": 30,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 16: VENUES, DATES AND KICK\u2011OFF TIMES\n16.2 The dates and venues of the matches shall be set, allowing each team a minimum\nrest period of three days between matches, except for the period between the\nsemi\u2011finals and the play\u2011off for third place. The minimum rest period can only\nbe less than three days if stipulated by FIFA in cases of force majeure."
+        },
+        {
+          "distance": 0.26545268297195435,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "article_number": 6,
+            "page_end": 13,
+            "page": 13,
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "paragraph_number": "6.1",
+            "token_count": 39
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.1 All Participating Member Associations undertake to play all of their matches\nuntil eliminated from the FIFA World Cup 26."
+        },
+        {
+          "distance": 0.26745474338531494,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "page_end": 8,
+            "article_number": 1,
+            "token_count": 23,
+            "page": 8,
+            "chunk_index": 0,
+            "paragraph_number": "1.3"
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.3 Participation in the FIFA World Cup is free of charge."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "question": "Is participation in the FIFA World Cup free of charge?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.07306796312332153,
+          "metadata": {
+            "page": 8,
+            "paragraph_number": "1.3",
+            "chunk_index": 0,
+            "article_number": 1,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 8,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "token_count": 23
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.3 Participation in the FIFA World Cup is free of charge."
+        },
+        {
+          "distance": 0.23144543170928955,
+          "metadata": {
+            "token_count": 71,
+            "paragraph_number": "6.7",
+            "page_end": 14,
+            "article_number": 6,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 14,
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT"
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.7 If any Participating Member Association withdraws and/or is excluded from\nthe FIFA World Cup 26, FIFA shall decide on the matter at its sole discretion\nand take whatever action is deemed necessary. FIFA may decide to replace\nthe Participating Member Association in question with another association."
+        },
+        {
+          "distance": 0.23311662673950195,
+          "metadata": {
+            "page": 13,
+            "token_count": 119,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 13,
+            "paragraph_number": "6.4",
+            "article_number": 6
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.4 Any Participating Member Association that withdraws from the FIFA World\nCup 26 or whose behaviour is liable for a match not being played or being\nabandoned may be ordered by the FIFA Council to compensate FIFA, the\nLocal FIFA Subsidiary or any other Participating Member Association for any\nexpenses or damages incurred as a result of its behaviour including in respect\nof any additional payments made by FIFA to any replacement Participating\nMember Association. The association in question shall also forfeit any claim\nto financial remuneration from FIFA or the Local FIFA Subsidiary."
+        },
+        {
+          "distance": 0.23865735530853271,
+          "metadata": {
+            "page_end": 59,
+            "page": 59,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "unnumbered",
+            "token_count": 369,
+            "article_number": 38,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 38: COSTS BORNE BY FIFA"
+          },
+          "text": "ARTICLE 38: COSTS BORNE BY FIFA\nFIFA shall bear the following:\na) a contribution towards the preparation costs incurred by the Participating\nMember Associations in accordance with a set tariff to be fixed in due course\nby FIFA.\nb) a contribution towards the costs of international business\u2011class return flights\nfor up to 50 Delegation Members from each Participating Member Association\nbetween a city to be designated by FIFA and the city of the official Team Base\nCamp in one of the host countries (unless otherwise authorised by FIFA).\nTo receive the contribution, Participating Member Associations are required\nto submit a cost estimate for the international air fare (business class)\nof their delegation of 50 people to FIFA. FIFA Travel Operations will then\nexamine the Participating Member Association\u2019s estimate and confirm\nthe amount to be paid by FIFA. The amount to be refunded can only be\napproved once the Participating Member Association has sent copies of the\noriginal e\u2011tickets as well as the original invoice issued by the travel agency.\nc) a contribution towards the costs of board and lodging for up to 50 people\nfrom each Participating Member Association in accordance with a set tariff\nto be fixed in due course, starting five nights prior to each team\u2019s first match\nand up to one night following the date of the team\u2019s last match (elimination).\nAdditional details will be communicated in the Team Accommodation and\nMovement Policy;\nd) the rental cost of official training sites (Team Base Camp Training Site and\nVenue\u2011Specific Training Site) in accordance with the official use period to be\ndetermined in the Team Movement and Accommodation Policy and within\nthe pre\u2011defined package;\ne) prize money for the Participating Member Associations, the amounts of which\nshall be determined by FIFA;\nf) the costs incurred by match officials, referee assessors and FIFA Match\nCommissioners and other members of the FIFA delegation;\ng) doping control expenses;"
+        },
+        {
+          "distance": 0.2558349370956421,
+          "metadata": {
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "article_number": 6,
+            "paragraph_number": "6.2",
+            "page": 13,
+            "chunk_index": 0,
+            "page_end": 13,
+            "token_count": 239,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.2 Any Participating Member Association that withdraws from the FIFA World\nCup 26 no later than 30 days before the first match of the final competition\nshall be fined at least CHF 250,000 by the FIFA Disciplinary Committee.\nAny Participating Member Association that withdraws from the FIFA World\nCup 26 fewer than 30 days before the first match of the final competition shall\nbe fined at least CHF 500,000 by the FIFA Disciplinary Committee.\nIf any Participating Member Association is not admitted to, is excluded from\nor withdraws from the FIFA World Cup 26 once the tournament has started,\nthe FIFA Disciplinary Committee may impose additional disciplinary measures.\nThese may take into account, in particular, the timing of the withdrawal or\nexclusion, the severity of the rule breach leading to non\u2011admission or exclusion,\npossible mitigating factors as well as any other relevant circumstances.\nDisciplinary sanctions may include the expulsion of the Participating Member\nAssociation concerned from subsequent FIFA competitions and/or the\nreplacement of the Participating Member Association with another member\nassociation. The FIFA Council or the relevant committee may decide, in particular,\nto replace the member association in question with another association."
+        },
+        {
+          "distance": 0.2667772173881531,
+          "metadata": {
+            "article_number": 39,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 60,
+            "paragraph_number": "39.1",
+            "article_title": "ARTICLE 39: COSTS BORNE BY THE PARTICIPATING\nMEMBER ASSOCIATIONS",
+            "token_count": 196,
+            "page": 60
+          },
+          "text": "ARTICLE 39: COSTS BORNE BY THE PARTICIPATING\nMEMBER ASSOCIATIONS\n39.1 Each Participating Member Association shall be responsible for and bear the\ncosts of:\na) adequate insurance to cover its Delegation Members and any other persons\ncarrying out duties on its behalf against all risks, including but not limited\nto injury, accident, disease and travel in consideration of the applicable FIFA\nrules or regulations (cf. in particular Annexe 1, art. 2 par. 3 of the Regulations\non the Status and Transfer of Players);\nb) board and lodging during the FIFA World Cup 26 in excess of the contribution\npaid by FIFA specified above;\nc) all incidental hotel costs;\nd) any other costs associated with additional members in excess of the\n50 Delegation Members;\ne) costs of any additional transportation not covered by FIFA;\nf) cost of any additional services and infrastructure at official training sites in\nexcess of the pre\u2011defined package; and\ng) costs of any service or equipment ordered via a rate card."
+        },
+        {
+          "distance": 0.26831328868865967,
+          "metadata": {
+            "page_end": 13,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "page": 13,
+            "paragraph_number": "6.1",
+            "token_count": 39,
+            "article_number": 6,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.1 All Participating Member Associations undertake to play all of their matches\nuntil eliminated from the FIFA World Cup 26."
+        },
+        {
+          "distance": 0.27294212579727173,
+          "metadata": {
+            "token_count": 87,
+            "page": 8,
+            "paragraph_number": "1.6",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 8,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "chunk_index": 0,
+            "article_number": 1
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.6 Any rights associated with the FIFA World Cup 26 that are not granted by\nthese Regulations for the FIFA World Cup 26\u2122 (\u201cRegulations\u201d) and/or further\nregulations, guidelines and decisions as set forth in these Regulations and/or\nspecific agreements to a Participating Member Association in the preliminary or\nfinal competition, or to a confederation, shall remain with and/or belong to FIFA."
+        },
+        {
+          "distance": 0.2761349678039551,
+          "metadata": {
+            "page": 14,
+            "chunk_index": 0,
+            "token_count": 71,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "6.9",
+            "page_end": 14,
+            "article_number": 6,
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT"
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.9 FIFA has the right to cancel, reschedule or relocate one or more matches (or the\nentire FIFA World Cup 26) for any reason at its sole discretion, including as a\nresult of force majeure or due to health, safety or security concerns."
+        },
+        {
+          "distance": 0.2775731086730957,
+          "metadata": {
+            "article_title": "ARTICLE 5: PARTICIPATING MEMBER ASSOCIATIONS\n\u2013 RESPONSIBILITIES",
+            "page": 12,
+            "chunk_index": 0,
+            "page_end": 12,
+            "token_count": 168,
+            "article_number": 5,
+            "paragraph_number": "5.3",
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 5: PARTICIPATING MEMBER ASSOCIATIONS\n\u2013 RESPONSIBILITIES\n5.3 In addition, each Participating Member Association shall be responsible for:\na) the conduct of its Delegation Members;\nb) paying for incidental costs and expenses incurred by its Delegation Members\nand any other persons carrying out duties on its behalf during the course of\ntheir stay in the host countries;\nc) paying for any costs of extending the stay, before or after the FIFA World\nCup 26, of any Delegation Member or any other persons carrying out duties\non its behalf;\nd) applying for visas and submitting the required documents in good time in\naccordance with the relevant procedure; and\ne) attending all media conferences and other media activities organised by\nFIFA in accordance with the FIFA Media and Marketing Regulations, as well\nas with any other FIFA circular letters, guidelines, directives and/or decisions."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "question": "How many teams participate in the final competition?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.13262498378753662,
+          "metadata": {
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "page_end": 21,
+            "token_count": 31,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 21,
+            "article_number": 12,
+            "paragraph_number": "12.2"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.2 The 48 teams taking part in the final competition will be divided into 12 groups\nof four teams."
+        },
+        {
+          "distance": 0.1874246597290039,
+          "metadata": {
+            "chunk_index": 0,
+            "page_end": 23,
+            "paragraph_number": "12.5",
+            "token_count": 41,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "article_number": 12,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 23
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.5 The 12 teams finishing first and second in each group as well as the eight best\nteams among those finishing third will qualify for the round of 32."
+        },
+        {
+          "distance": 0.20616251230239868,
+          "metadata": {
+            "chunk_index": 0,
+            "page_end": 21,
+            "token_count": 57,
+            "page": 21,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "12.1",
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "article_number": 12
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.1 The format of the final competition consists of a group stage, followed by the\nknockout stages with a round of 32, a round of 16, quarter\u2011finals, semi\u2011finals,\nthe match for third place and the final."
+        },
+        {
+          "distance": 0.21060866117477417,
+          "metadata": {
+            "article_title": "ARTICLE 11: NUMBER OF TEAMS",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 20,
+            "chunk_index": 0,
+            "paragraph_number": "11.2",
+            "article_number": 11,
+            "token_count": 48,
+            "page": 20
+          },
+          "text": "ARTICLE 11: NUMBER OF TEAMS\n11.2 FIFA shall form groups for the final competition by seeding and drawing lots\nwhilst taking sporting and geographical factors into consideration, as far as\npossible. Further details will be communicated by circular letter."
+        },
+        {
+          "distance": 0.21830213069915771,
+          "metadata": {
+            "article_number": 11,
+            "token_count": 58,
+            "page": 20,
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "page_end": 20,
+            "article_title": "ARTICLE 11: NUMBER OF TEAMS",
+            "paragraph_number": "11.1"
+          },
+          "text": "ARTICLE 11: NUMBER OF TEAMS\n11.1 The FIFA Council fixed the number of teams taking part in the FIFA World\nCup 26 at 48, namely the host member associations\u2019 representative teams of\nCanada, Mexico and the USA, and the 45 other teams that qualify from the\npreliminary competition."
+        },
+        {
+          "distance": 0.21925294399261475,
+          "metadata": {
+            "paragraph_number": "12.8",
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "page_end": 25,
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 197,
+            "chunk_index": 0,
+            "page": 25,
+            "article_number": 12
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.8 The eight teams that qualify from the round of 16 will contest the quarter\u2011finals\nas follows:\nMatch no. Team A v. Team B Winner\n(A) M97 (17) Winner M89 v. (18) Winner M90 = Winner (A) M97 (W97)\n(B) M98 (21) Winner M93 v. (22) Winner M94 = Winner (B) M98 (W98)\n(C) M99 (19) Winner M91 v. (20) Winner M92 = Winner (C) M99 (W99)\n(D) M100 (23) Winner M95 v. (24) Winner M96 = Winner (D) M100 (W100)\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played."
+        },
+        {
+          "distance": 0.22116339206695557,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "page": 24,
+            "paragraph_number": "12.7",
+            "chunk_index": 0,
+            "article_number": 12,
+            "page_end": 24,
+            "token_count": 347,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.7 The 16 teams that qualify from the round of 32 will contest the round of 16\nas follows:\nMatch no. Team A v. Team B Winner\n(17) M89 (2) Winner M74 (W74) v. (5) Winner M77 (W77) = Winner (17) M89 (W89)\n(18) M90 (1) Winner M73 (W73) v. (3) Winner M75 (W75) = Winner (18) M90 (W90)\n(19) M91 (4) Winner M76 (W76) v. (6) Winner M78 (W78) = Winner (19) M91 (W91)\n(20) M92 (7) Winner M79 (W79) v. (8) Winner M80 (W80) = Winner (20) M92 (W92)\n(21) M93 (11) Winner M83 (W83) v. (12) Winner M84 (W84) = Winner (21) M93 (W93)\n(22) M94 (9) Winner M81 (W81) v. (10) Winner M82 (W82) = Winner (22) M94 (W94)\n(23) M95 (14) Winner M86 (W86) v. (16) Winner M88 (W88) = Winner (23) M95 (W95)"
+        },
+        {
+          "distance": 0.2212623953819275,
+          "metadata": {
+            "token_count": 58,
+            "article_number": 11,
+            "paragraph_number": "11.3",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 20,
+            "chunk_index": 0,
+            "page": 20,
+            "article_title": "ARTICLE 11: NUMBER OF TEAMS"
+          },
+          "text": "ARTICLE 11: NUMBER OF TEAMS\n11.3 The decisions of FIFA on the group formation and the duration of the final\ncompetition are final. In the event of any withdrawals or exclusions, FIFA shall\ndecide on the matter at its sole discretion and take whatever action is deemed\nnecessary."
+        },
+        {
+          "distance": 0.22676169872283936,
+          "metadata": {
+            "page": 23,
+            "paragraph_number": "12.6",
+            "article_number": 12,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "page_end": 24,
+            "chunk_index": 0,
+            "token_count": 379,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.6 The 32 teams that qualify from the group stage will contest the round of 32\nas follows:\nMatch no. Team A v. Team B Winner\n(1) M73 Runner\u2011up A (2A) v. Runner\u2011up B (2B) = Winner (1) M73 (W73)\n(2) M74 Winner E (1E) v. Best 3rd place of ABCDF = Winner (2) M74 (W74)\n(3) M75 Winner F (1F) v. Runner\u2011up C (2C) = Winner (3) M75 (W75)\n(4) M76 Winner C (1C) v. Runner\u2011up F (2F) = Winner (4) M76 (W76)\n(5) M77 Winner I (1I) v. Best 3rd place of CDFGH = Winner (5) M77 (W77)\n(6) M78 Runner\u2011up E (2E) v. Runner\u2011up I (2I) = Winner (6) M78 (W78)\n(7) M79 Winner A (1A) v. Best 3rd place of CEFHI = Winner (7) M79 (W79)\n(8) M80 Winner L (1L) v. Best 3rd place of EHIJK = Winner (8) M80 (W80)\n(9) M81 Winner D (1D) v. Best 3rd place of BEFIJ = Winner (9) M81 (W81)\n(10) M82 Winner G (1G) v. Best 3rd place of AEHIJ = Winner (10) M82 (W82)"
+        },
+        {
+          "distance": 0.23057997226715088,
+          "metadata": {
+            "article_title": "ARTICLE 45: TROPHY, AWARDS AND MEDALS",
+            "chunk_index": 0,
+            "paragraph_number": "45.8",
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 55,
+            "page": 68,
+            "article_number": 45,
+            "page_end": 68
+          },
+          "text": "ARTICLE 45: TROPHY, AWARDS AND MEDALS\n45.8 Medals will be presented to each of the top three teams in the final competition,\ni.e. gold medals to the winners, silver medals to the runners\u2011up and bronze\nmedals to the team ranked third."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "question": "How many groups are formed during the group stage?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.1629093885421753,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 21,
+            "chunk_index": 0,
+            "article_number": 12,
+            "token_count": 31,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "page": 21,
+            "paragraph_number": "12.2"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.2 The 48 teams taking part in the final competition will be divided into 12 groups\nof four teams."
+        },
+        {
+          "distance": 0.20034551620483398,
+          "metadata": {
+            "page_end": 23,
+            "page": 23,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 12,
+            "chunk_index": 0,
+            "paragraph_number": "12.5",
+            "token_count": 41
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.5 The 12 teams finishing first and second in each group as well as the eight best\nteams among those finishing third will qualify for the round of 32."
+        },
+        {
+          "distance": 0.20688605308532715,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "paragraph_number": "12.1",
+            "article_number": 12,
+            "token_count": 57,
+            "page": 21,
+            "page_end": 21,
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.1 The format of the final competition consists of a group stage, followed by the\nknockout stages with a round of 32, a round of 16, quarter\u2011finals, semi\u2011finals,\nthe match for third place and the final."
+        },
+        {
+          "distance": 0.2213507890701294,
+          "metadata": {
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "paragraph_number": "12.6",
+            "page": 23,
+            "page_end": 24,
+            "article_number": 12,
+            "token_count": 379,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.6 The 32 teams that qualify from the group stage will contest the round of 32\nas follows:\nMatch no. Team A v. Team B Winner\n(1) M73 Runner\u2011up A (2A) v. Runner\u2011up B (2B) = Winner (1) M73 (W73)\n(2) M74 Winner E (1E) v. Best 3rd place of ABCDF = Winner (2) M74 (W74)\n(3) M75 Winner F (1F) v. Runner\u2011up C (2C) = Winner (3) M75 (W75)\n(4) M76 Winner C (1C) v. Runner\u2011up F (2F) = Winner (4) M76 (W76)\n(5) M77 Winner I (1I) v. Best 3rd place of CDFGH = Winner (5) M77 (W77)\n(6) M78 Runner\u2011up E (2E) v. Runner\u2011up I (2I) = Winner (6) M78 (W78)\n(7) M79 Winner A (1A) v. Best 3rd place of CEFHI = Winner (7) M79 (W79)\n(8) M80 Winner L (1L) v. Best 3rd place of EHIJK = Winner (8) M80 (W80)\n(9) M81 Winner D (1D) v. Best 3rd place of BEFIJ = Winner (9) M81 (W81)\n(10) M82 Winner G (1G) v. Best 3rd place of AEHIJ = Winner (10) M82 (W82)"
+        },
+        {
+          "distance": 0.23186016082763672,
+          "metadata": {
+            "page": 22,
+            "chunk_index": 0,
+            "page_end": 22,
+            "token_count": 382,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "article_number": 12,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "12.4"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.4 The group matches will be played following the schedule below. Each team plays\neach of the other teams in the same group once, according to a league system\nwith three points for a win, one point for a draw and no points for a defeat.\nMATCH\nDAY 1\nMATCH\nDAY 2\nMATCH\nDAY 3\nA1 v. A2\nA3 v. A4\nA1 v. A3\nA4 v. A2\nA4 v. A1\nA2 v. A3\nB1 v. B2\nB3 v. B4\nB1 v. B3\nB4 v. B2\nB4 v. B1\nB2 v. B3\nC1 v. C2\nC3 v. C4\nC1 v. C3\nC4 v. C2\nC4 v. C1\nC2 v. C3\nD1 v. D2\nD3 v. D4\nD1 v. D3\nD4 v. D2\nD4 v. D1\nD2 v. D3\nE1 v. E2\nE3 v. E4\nE1 v. E3\nE4 v. E2\nE4 v. E1\nE2 v. E3\nF1 v. F2\nF3 v. F4\nF1 v. F3\nF4 v. F2\nF4 v. F1\nF2 v. F3\nG1 v. G2\nG3 v. G4\nG1 v. G3\nG4 v. G2\nG4 v. G1\nG2 v. G3\nH1 v. H2\nH3 v. H4\nH1 v. H3\nH4 v. H2\nH4 v. H1\nH2 v. H3\nI1 v. I2\nI3 v. I4\nI1 v. I3\nI4 v. I2\nI4 v. I1\nI2 v. I3\nJ1 v. J2"
+        },
+        {
+          "distance": 0.2551596164703369,
+          "metadata": {
+            "chunk_index": 0,
+            "page_end": 24,
+            "article_number": 12,
+            "token_count": 347,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 24,
+            "paragraph_number": "12.7",
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.7 The 16 teams that qualify from the round of 32 will contest the round of 16\nas follows:\nMatch no. Team A v. Team B Winner\n(17) M89 (2) Winner M74 (W74) v. (5) Winner M77 (W77) = Winner (17) M89 (W89)\n(18) M90 (1) Winner M73 (W73) v. (3) Winner M75 (W75) = Winner (18) M90 (W90)\n(19) M91 (4) Winner M76 (W76) v. (6) Winner M78 (W78) = Winner (19) M91 (W91)\n(20) M92 (7) Winner M79 (W79) v. (8) Winner M80 (W80) = Winner (20) M92 (W92)\n(21) M93 (11) Winner M83 (W83) v. (12) Winner M84 (W84) = Winner (21) M93 (W93)\n(22) M94 (9) Winner M81 (W81) v. (10) Winner M82 (W82) = Winner (22) M94 (W94)\n(23) M95 (14) Winner M86 (W86) v. (16) Winner M88 (W88) = Winner (23) M95 (W95)"
+        },
+        {
+          "distance": 0.2557288408279419,
+          "metadata": {
+            "chunk_index": 0,
+            "article_number": 11,
+            "token_count": 48,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 20,
+            "page": 20,
+            "paragraph_number": "11.2",
+            "article_title": "ARTICLE 11: NUMBER OF TEAMS"
+          },
+          "text": "ARTICLE 11: NUMBER OF TEAMS\n11.2 FIFA shall form groups for the final competition by seeding and drawing lots\nwhilst taking sporting and geographical factors into consideration, as far as\npossible. Further details will be communicated by circular letter."
+        },
+        {
+          "distance": 0.25916582345962524,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "12.8",
+            "page_end": 25,
+            "page": 25,
+            "token_count": 197,
+            "article_number": 12,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.8 The eight teams that qualify from the round of 16 will contest the quarter\u2011finals\nas follows:\nMatch no. Team A v. Team B Winner\n(A) M97 (17) Winner M89 v. (18) Winner M90 = Winner (A) M97 (W97)\n(B) M98 (21) Winner M93 v. (22) Winner M94 = Winner (B) M98 (W98)\n(C) M99 (19) Winner M91 v. (20) Winner M92 = Winner (C) M99 (W99)\n(D) M100 (23) Winner M95 v. (24) Winner M96 = Winner (D) M100 (W100)\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played."
+        },
+        {
+          "distance": 0.25957566499710083,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 12,
+            "page": 24,
+            "token_count": 72,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "chunk_index": 1,
+            "page_end": 24,
+            "paragraph_number": "12.7"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n(24) M96 (13) Winner M85 (W85) v. (15) Winner M87 (W87) = Winner (24) M96 (W96)\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played."
+        },
+        {
+          "distance": 0.26416152715682983,
+          "metadata": {
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "article_number": 12,
+            "chunk_index": 1,
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 299,
+            "page": 23,
+            "paragraph_number": "12.6",
+            "page_end": 24
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n(11) M83 Runner\u2011up K (2K) v. Runner\u2011up L (2L) = Winner (11) M83 (W83)\n(12) M84 Winner H (1H) v. Runner\u2011up J (2J) = Winner (12) M84 (W84)\n(13) M85 Winner B (1B) v. Best 3rd place of EFGIJ = Winner (13) M85 (W85)\n(14) M86 Winner J (1J) v. Runner\u2011up H (2H) = Winner (14) M86 (W86)\n(15) M87 Winner K (1K) v. Best 3rd place of DEIJL = Winner (15) M87 (W87)\n(16) M88 Runner\u2011up D (2D) v. Runner\u2011up G (2G) = Winner (16) M88 (W88)\nNote: the above configuration of matches for the round of 32 does not\nnecessarily represent the chronological order in which the matches will be\nplayed as teams from the same group shall not meet each other in the round\nof 32.\nAnnexe C of these Regulations includes the 495 different possible combinations\nof the eight best\u2011ranked third\u2011placed teams and their next match\u2011up for the\nround of 32, at the completion of the group stage."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "question": "How long is extra time in a knockout match?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.11502432823181152,
+          "metadata": {
+            "page_end": 28,
+            "article_title": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT\u2011OUT)",
+            "article_number": 14,
+            "token_count": 90,
+            "paragraph_number": "14.1",
+            "page": 28,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT\u2011OUT)\n14.1 In the knockout stages, if a match is level at the end of normal playing time,\nextra time shall be played. Extra time shall consist of two 15\u2011minute periods,\nwith an interval of five minutes at the end of normal playing time, but not\nbetween the two periods of extra time. The players shall remain on the pitch\nduring both of these intervals."
+        },
+        {
+          "distance": 0.20712006092071533,
+          "metadata": {
+            "page": 56,
+            "page_end": 56,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 36,
+            "token_count": 26,
+            "paragraph_number": "36.9",
+            "article_title": "ARTICLE 36: LAWS OF THE GAME"
+          },
+          "text": "ARTICLE 36: LAWS OF THE GAME\n36.9 Each match shall last 90 minutes, comprising two periods of 45 minutes."
+        },
+        {
+          "distance": 0.21449685096740723,
+          "metadata": {
+            "page": 56,
+            "article_number": 36,
+            "token_count": 76,
+            "article_title": "ARTICLE 36: LAWS OF THE GAME",
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 56,
+            "paragraph_number": "36.5"
+          },
+          "text": "ARTICLE 36: LAWS OF THE GAME\n36.5 Players are entitled to a 15\u2011minute interval at half\u2011time; a short drinks break\n(which should not exceed one minute) is permitted at the interval of half\u2011time in\nextra time. If a match goes into extra time, a break not exceeding five minutes\nis permitted before the first period of extra time begins."
+        },
+        {
+          "distance": 0.2486586570739746,
+          "metadata": {
+            "token_count": 199,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 1,
+            "article_number": 12,
+            "paragraph_number": "12.4",
+            "page_end": 22,
+            "page": 22
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\nI1 v. I3\nI4 v. I2\nI4 v. I1\nI2 v. I3\nJ1 v. J2\nJ3 v. J4\nJ1 v. J3\nJ4 v. J2\nJ4 v. J1\nJ2 v. J3\nK1 v. K2\nK3 v. K4\nK1 v. K3\nK4 v. K2\nK4 v. K1\nK2 v. K3\nL1 v. L2\nL3 v. L4\nL1 v. L3\nL4 v. L2\nL4 v. L1\nL2 v. L3\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played.\nThe last two matches in each group shall have simultaneous kick\u2011off times on the\nsame day, unless stipulated otherwise by FIFA (e.g. in cases of force majeure)."
+        },
+        {
+          "distance": 0.25256121158599854,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "page": 28,
+            "article_title": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT\u2011OUT)",
+            "paragraph_number": "14.2",
+            "chunk_index": 0,
+            "page_end": 28,
+            "article_number": 14,
+            "token_count": 59
+          },
+          "text": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT\u2011OUT)\n14.2 If the score is still level at the end of extra time, penalties (penalty shoot\u2011out)\nshall be taken to determine the winner, in accordance with the procedure\nspecified in the Laws of the Game."
+        },
+        {
+          "distance": 0.2551591992378235,
+          "metadata": {
+            "article_number": 12,
+            "token_count": 72,
+            "chunk_index": 1,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "source": "FWC26regulationsEN.pdf",
+            "page": 24,
+            "page_end": 24,
+            "paragraph_number": "12.7"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n(24) M96 (13) Winner M85 (W85) v. (15) Winner M87 (W87) = Winner (24) M96 (W96)\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played."
+        },
+        {
+          "distance": 0.2689594030380249,
+          "metadata": {
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "page": 21,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "12.1",
+            "page_end": 21,
+            "chunk_index": 0,
+            "token_count": 57,
+            "article_number": 12
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.1 The format of the final competition consists of a group stage, followed by the\nknockout stages with a round of 32, a round of 16, quarter\u2011finals, semi\u2011finals,\nthe match for third place and the final."
+        },
+        {
+          "distance": 0.2775041460990906,
+          "metadata": {
+            "chunk_index": 0,
+            "article_title": "ARTICLE 16: VENUES, DATES AND KICK\u2011OFF TIMES",
+            "article_number": 16,
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 81,
+            "page_end": 30,
+            "paragraph_number": "16.2",
+            "page": 30
+          },
+          "text": "ARTICLE 16: VENUES, DATES AND KICK\u2011OFF TIMES\n16.2 The dates and venues of the matches shall be set, allowing each team a minimum\nrest period of three days between matches, except for the period between the\nsemi\u2011finals and the play\u2011off for third place. The minimum rest period can only\nbe less than three days if stipulated by FIFA in cases of force majeure."
+        },
+        {
+          "distance": 0.2789621353149414,
+          "metadata": {
+            "article_title": "ARTICLE 36: LAWS OF THE GAME",
+            "article_number": 36,
+            "page": 55,
+            "paragraph_number": "36.4",
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "page_end": 55,
+            "token_count": 168
+          },
+          "text": "ARTICLE 36: LAWS OF THE GAME\n36.4 Where extra time is played:\nIf a team has not used the maximum number of substitutes and/or substitution\nopportunities, any unused substitutes and substitution opportunities may be\nused. In addition, each team:\na) may use an additional substitute (whether or not the team has used its\nmaximum number of substitutes);\nb) has one additional substitution opportunity (whether or not the team has\nused its maximum number of substitution opportunities). Where both teams\nmake a substitution at the same time, this will count as a used substitution\nopportunity for each team; and\nc) may make substitutions:\ni. in the period before the start of extra time, which will not count as a\nsubstitution opportunity; and\nii. at half\u2011time in extra time, which will not count as a substitution opportunity."
+        },
+        {
+          "distance": 0.28494882583618164,
+          "metadata": {
+            "page": 22,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "token_count": 382,
+            "article_number": 12,
+            "page_end": 22,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "12.4"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.4 The group matches will be played following the schedule below. Each team plays\neach of the other teams in the same group once, according to a league system\nwith three points for a win, one point for a draw and no points for a defeat.\nMATCH\nDAY 1\nMATCH\nDAY 2\nMATCH\nDAY 3\nA1 v. A2\nA3 v. A4\nA1 v. A3\nA4 v. A2\nA4 v. A1\nA2 v. A3\nB1 v. B2\nB3 v. B4\nB1 v. B3\nB4 v. B2\nB4 v. B1\nB2 v. B3\nC1 v. C2\nC3 v. C4\nC1 v. C3\nC4 v. C2\nC4 v. C1\nC2 v. C3\nD1 v. D2\nD3 v. D4\nD1 v. D3\nD4 v. D2\nD4 v. D1\nD2 v. D3\nE1 v. E2\nE3 v. E4\nE1 v. E3\nE4 v. E2\nE4 v. E1\nE2 v. E3\nF1 v. F2\nF3 v. F4\nF1 v. F3\nF4 v. F2\nF4 v. F1\nF2 v. F3\nG1 v. G2\nG3 v. G4\nG1 v. G3\nG4 v. G2\nG4 v. G1\nG2 v. G3\nH1 v. H2\nH3 v. H4\nH1 v. H3\nH4 v. H2\nH4 v. H1\nH2 v. H3\nI1 v. I2\nI3 v. I4\nI1 v. I3\nI4 v. I2\nI4 v. I1\nI2 v. I3\nJ1 v. J2"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "question": "What happens if a knockout match remains tied after extra time?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.17065179347991943,
+          "metadata": {
+            "page": 28,
+            "chunk_index": 0,
+            "article_number": 14,
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT\u2011OUT)",
+            "token_count": 90,
+            "paragraph_number": "14.1",
+            "page_end": 28
+          },
+          "text": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT\u2011OUT)\n14.1 In the knockout stages, if a match is level at the end of normal playing time,\nextra time shall be played. Extra time shall consist of two 15\u2011minute periods,\nwith an interval of five minutes at the end of normal playing time, but not\nbetween the two periods of extra time. The players shall remain on the pitch\nduring both of these intervals."
+        },
+        {
+          "distance": 0.22066855430603027,
+          "metadata": {
+            "page": 28,
+            "token_count": 59,
+            "article_number": 14,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 28,
+            "article_title": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT\u2011OUT)",
+            "chunk_index": 0,
+            "paragraph_number": "14.2"
+          },
+          "text": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT\u2011OUT)\n14.2 If the score is still level at the end of extra time, penalties (penalty shoot\u2011out)\nshall be taken to determine the winner, in accordance with the procedure\nspecified in the Laws of the Game."
+        },
+        {
+          "distance": 0.24907231330871582,
+          "metadata": {
+            "chunk_index": 0,
+            "article_title": "ARTICLE 36: LAWS OF THE GAME",
+            "page": 56,
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 36,
+            "token_count": 26,
+            "paragraph_number": "36.9",
+            "page_end": 56
+          },
+          "text": "ARTICLE 36: LAWS OF THE GAME\n36.9 Each match shall last 90 minutes, comprising two periods of 45 minutes."
+        },
+        {
+          "distance": 0.2497488260269165,
+          "metadata": {
+            "token_count": 76,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 36: LAWS OF THE GAME",
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "36.5",
+            "article_number": 36,
+            "page": 56,
+            "page_end": 56
+          },
+          "text": "ARTICLE 36: LAWS OF THE GAME\n36.5 Players are entitled to a 15\u2011minute interval at half\u2011time; a short drinks break\n(which should not exceed one minute) is permitted at the interval of half\u2011time in\nextra time. If a match goes into extra time, a break not exceeding five minutes\nis permitted before the first period of extra time begins."
+        },
+        {
+          "distance": 0.2509543299674988,
+          "metadata": {
+            "token_count": 71,
+            "chunk_index": 0,
+            "page": 14,
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 14,
+            "paragraph_number": "6.9",
+            "article_number": 6
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.9 FIFA has the right to cancel, reschedule or relocate one or more matches (or the\nentire FIFA World Cup 26) for any reason at its sole discretion, including as a\nresult of force majeure or due to health, safety or security concerns."
+        },
+        {
+          "distance": 0.25350427627563477,
+          "metadata": {
+            "paragraph_number": "6.6",
+            "token_count": 285,
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "page": 14,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 14,
+            "chunk_index": 0,
+            "article_number": 6
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.6 Further to the above provision, in the case of a match being abandoned as a\nresult of force majeure after it has already kicked off, the following principles\nshall apply:\na) The match shall recommence at the minute at which play was interrupted\nrather than being replayed in full, and with the same scoreline. The match\nshall recommence where play was stopped when the match was interrupted\n(e.g. with a free kick, throw\u2011in, goal kick, corner kick, penalty kick, etc.). If the\nmatch was abandoned while the ball was still in play, it shall restart with a\ndropped ball from the position of the ball when play was stopped.\nb) The match shall recommence with the same players on the pitch and substitutes\navailable as when the match was abandoned.\nc) No additional substitutes may be added to the list of players on the start list.\nd) The teams can make only the number of substitutions to which they were still\nentitled when the match was abandoned.\ne) Players sent off during the abandoned match cannot be replaced.\nf) Any disciplinary measures imposed before the match was abandoned will be\ndealt with in accordance with the FIFA Disciplinary Code.\ng) The kick\u2011off time, date, location and any other matter shall be decided by FIFA."
+        },
+        {
+          "distance": 0.26417219638824463,
+          "metadata": {
+            "chunk_index": 0,
+            "article_title": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT\u2011OUT)",
+            "article_number": 14,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 28,
+            "page": 28,
+            "token_count": 122,
+            "paragraph_number": "14.3"
+          },
+          "text": "ARTICLE 14: EXTRA TIME AND PENALTIES (PENALTY\nSHOOT\u2011OUT)\n14.3 Before the start of a penalty shoot\u2011out to determine the outcome of a match:\na) unless there are other considerations (e.g. ground conditions, safety, etc.),\nthe referee tosses a coin to decide the goal at which the kicks will be taken,\nwhich may only be changed for safety reasons or if the goal or playing surface\nbecomes unusable; and\nb) the referee tosses a coin again, and the team that wins the toss decides\nwhether to take the first or second kick."
+        },
+        {
+          "distance": 0.2661319375038147,
+          "metadata": {
+            "page_end": 22,
+            "page": 22,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "12.4",
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "chunk_index": 1,
+            "token_count": 199,
+            "article_number": 12
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\nI1 v. I3\nI4 v. I2\nI4 v. I1\nI2 v. I3\nJ1 v. J2\nJ3 v. J4\nJ1 v. J3\nJ4 v. J2\nJ4 v. J1\nJ2 v. J3\nK1 v. K2\nK3 v. K4\nK1 v. K3\nK4 v. K2\nK4 v. K1\nK2 v. K3\nL1 v. L2\nL3 v. L4\nL1 v. L3\nL4 v. L2\nL4 v. L1\nL2 v. L3\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played.\nThe last two matches in each group shall have simultaneous kick\u2011off times on the\nsame day, unless stipulated otherwise by FIFA (e.g. in cases of force majeure)."
+        },
+        {
+          "distance": 0.26702237129211426,
+          "metadata": {
+            "chunk_index": 1,
+            "article_number": 12,
+            "page_end": 24,
+            "token_count": 72,
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "paragraph_number": "12.7",
+            "page": 24
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n(24) M96 (13) Winner M85 (W85) v. (15) Winner M87 (W87) = Winner (24) M96 (W96)\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played."
+        },
+        {
+          "distance": 0.271547794342041,
+          "metadata": {
+            "article_title": "ARTICLE 36: LAWS OF THE GAME",
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 55,
+            "paragraph_number": "36.4",
+            "article_number": 36,
+            "token_count": 168,
+            "page_end": 55
+          },
+          "text": "ARTICLE 36: LAWS OF THE GAME\n36.4 Where extra time is played:\nIf a team has not used the maximum number of substitutes and/or substitution\nopportunities, any unused substitutes and substitution opportunities may be\nused. In addition, each team:\na) may use an additional substitute (whether or not the team has used its\nmaximum number of substitutes);\nb) has one additional substitution opportunity (whether or not the team has\nused its maximum number of substitution opportunities). Where both teams\nmake a substitution at the same time, this will count as a used substitution\nopportunity for each team; and\nc) may make substitutions:\ni. in the period before the start of extra time, which will not count as a\nsubstitution opportunity; and\nii. at half\u2011time in extra time, which will not count as a substitution opportunity."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "question": "Which teams qualify for the round of 32 from the group stage?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.1770983338356018,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 23,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "token_count": 41,
+            "paragraph_number": "12.5",
+            "page": 23,
+            "chunk_index": 0,
+            "article_number": 12
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.5 The 12 teams finishing first and second in each group as well as the eight best\nteams among those finishing third will qualify for the round of 32."
+        },
+        {
+          "distance": 0.1952858567237854,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "page": 23,
+            "article_number": 12,
+            "chunk_index": 0,
+            "paragraph_number": "12.6",
+            "token_count": 379,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "page_end": 24
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.6 The 32 teams that qualify from the group stage will contest the round of 32\nas follows:\nMatch no. Team A v. Team B Winner\n(1) M73 Runner\u2011up A (2A) v. Runner\u2011up B (2B) = Winner (1) M73 (W73)\n(2) M74 Winner E (1E) v. Best 3rd place of ABCDF = Winner (2) M74 (W74)\n(3) M75 Winner F (1F) v. Runner\u2011up C (2C) = Winner (3) M75 (W75)\n(4) M76 Winner C (1C) v. Runner\u2011up F (2F) = Winner (4) M76 (W76)\n(5) M77 Winner I (1I) v. Best 3rd place of CDFGH = Winner (5) M77 (W77)\n(6) M78 Runner\u2011up E (2E) v. Runner\u2011up I (2I) = Winner (6) M78 (W78)\n(7) M79 Winner A (1A) v. Best 3rd place of CEFHI = Winner (7) M79 (W79)\n(8) M80 Winner L (1L) v. Best 3rd place of EHIJK = Winner (8) M80 (W80)\n(9) M81 Winner D (1D) v. Best 3rd place of BEFIJ = Winner (9) M81 (W81)\n(10) M82 Winner G (1G) v. Best 3rd place of AEHIJ = Winner (10) M82 (W82)"
+        },
+        {
+          "distance": 0.217726469039917,
+          "metadata": {
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "12.7",
+            "page": 24,
+            "page_end": 24,
+            "chunk_index": 0,
+            "article_number": 12,
+            "token_count": 347
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.7 The 16 teams that qualify from the round of 32 will contest the round of 16\nas follows:\nMatch no. Team A v. Team B Winner\n(17) M89 (2) Winner M74 (W74) v. (5) Winner M77 (W77) = Winner (17) M89 (W89)\n(18) M90 (1) Winner M73 (W73) v. (3) Winner M75 (W75) = Winner (18) M90 (W90)\n(19) M91 (4) Winner M76 (W76) v. (6) Winner M78 (W78) = Winner (19) M91 (W91)\n(20) M92 (7) Winner M79 (W79) v. (8) Winner M80 (W80) = Winner (20) M92 (W92)\n(21) M93 (11) Winner M83 (W83) v. (12) Winner M84 (W84) = Winner (21) M93 (W93)\n(22) M94 (9) Winner M81 (W81) v. (10) Winner M82 (W82) = Winner (22) M94 (W94)\n(23) M95 (14) Winner M86 (W86) v. (16) Winner M88 (W88) = Winner (23) M95 (W95)"
+        },
+        {
+          "distance": 0.23796558380126953,
+          "metadata": {
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "token_count": 197,
+            "paragraph_number": "12.8",
+            "chunk_index": 0,
+            "page_end": 25,
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 12,
+            "page": 25
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.8 The eight teams that qualify from the round of 16 will contest the quarter\u2011finals\nas follows:\nMatch no. Team A v. Team B Winner\n(A) M97 (17) Winner M89 v. (18) Winner M90 = Winner (A) M97 (W97)\n(B) M98 (21) Winner M93 v. (22) Winner M94 = Winner (B) M98 (W98)\n(C) M99 (19) Winner M91 v. (20) Winner M92 = Winner (C) M99 (W99)\n(D) M100 (23) Winner M95 v. (24) Winner M96 = Winner (D) M100 (W100)\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played."
+        },
+        {
+          "distance": 0.25197887420654297,
+          "metadata": {
+            "paragraph_number": "12.6",
+            "article_number": 12,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 299,
+            "chunk_index": 1,
+            "page": 23,
+            "page_end": 24
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n(11) M83 Runner\u2011up K (2K) v. Runner\u2011up L (2L) = Winner (11) M83 (W83)\n(12) M84 Winner H (1H) v. Runner\u2011up J (2J) = Winner (12) M84 (W84)\n(13) M85 Winner B (1B) v. Best 3rd place of EFGIJ = Winner (13) M85 (W85)\n(14) M86 Winner J (1J) v. Runner\u2011up H (2H) = Winner (14) M86 (W86)\n(15) M87 Winner K (1K) v. Best 3rd place of DEIJL = Winner (15) M87 (W87)\n(16) M88 Runner\u2011up D (2D) v. Runner\u2011up G (2G) = Winner (16) M88 (W88)\nNote: the above configuration of matches for the round of 32 does not\nnecessarily represent the chronological order in which the matches will be\nplayed as teams from the same group shall not meet each other in the round\nof 32.\nAnnexe C of these Regulations includes the 495 different possible combinations\nof the eight best\u2011ranked third\u2011placed teams and their next match\u2011up for the\nround of 32, at the completion of the group stage."
+        },
+        {
+          "distance": 0.25815898180007935,
+          "metadata": {
+            "page_end": 22,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "token_count": 266,
+            "paragraph_number": "12.3",
+            "article_number": 12,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 21,
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.3 FIFA will seed the teams for the Final Draw for the FIFA World Cup 26\u2122 in\naccordance with the teams\u2019 ranking within the FIFA/Coca\u2011Cola Men\u2019s World\nRanking, as established in the draw procedures. FIFA will divide the teams into\ngroups by seeding and drawing lots in public, taking into account geographical\nand sporting considerations.\nAs the host countries, Canada, Mexico and the USA will be assigned to the\nfollowing positions: A1 for Mexico, B1 for Canada and D1 for the USA, as\nper the match schedule released on 4 February 2024 and as applied in the\ndraw procedures.\nThe teams in the 12 groups will be designated as follows:\nGroup A Group B Group C Group D Group E Group F\nA1\n(Mexico)\nB1\n(Canada) C1 D1 (USA) E1 F1\nA2 B2 C2 D2 E2 F2\nA3 B3 C3 D3 E3 F3\nA4 B4 C4 D4 E4 F4\nGroup G Group H Group I Group J Group K Group L\nG1 H1 I1 J1 K1 L1\nG2 H2 I2 J2 K2 L2\nG3 H3 I3 J3 K3 L3\nG4 H4 I4 J4 K4 L4"
+        },
+        {
+          "distance": 0.27258992195129395,
+          "metadata": {
+            "paragraph_number": "12.2",
+            "page_end": 21,
+            "chunk_index": 0,
+            "token_count": 31,
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "article_number": 12,
+            "page": 21
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.2 The 48 teams taking part in the final competition will be divided into 12 groups\nof four teams."
+        },
+        {
+          "distance": 0.27702176570892334,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "12.1",
+            "page_end": 21,
+            "token_count": 57,
+            "chunk_index": 0,
+            "article_number": 12,
+            "page": 21,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.1 The format of the final competition consists of a group stage, followed by the\nknockout stages with a round of 32, a round of 16, quarter\u2011finals, semi\u2011finals,\nthe match for third place and the final."
+        },
+        {
+          "distance": 0.27981841564178467,
+          "metadata": {
+            "token_count": 284,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 11: NUMBER OF TEAMS",
+            "article_number": 11,
+            "page": 20,
+            "paragraph_number": "11.4",
+            "page_end": 21,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 11: NUMBER OF TEAMS\n11.4 On 9 May 2017, the FIFA Council decided to allocate the following number of\nslots to the confederations for the FIFA World Cup 26:\nConfederation Number of slots Number of slots\nAFC 8 1\nCAF 9 1\nConcacaf 6\n(including Canada, Mexico and the\nUSA as co\u2011hosts)\n2\nCONMEBOL 6 1\nOFC 1 1\nUEFA 16 \u2011\nTotal number of qualification\nslots for the FIFA World Cup 26\n46 2\nThe above slot allocation includes 46 direct slots as well as two slots to be\ndecided in a centralised Play\u2011Off Tournament featuring six teams. The following\nPlay\u2011Off Tournament competition format was approved by the FIFA Council\non 9 May 2017:\n1. One team per confederation (AFC, CAF, CONMEBOL, OFC) with the exception\nof UEFA, plus two teams from the confederation of the host countries (Concacaf).\n2. Two teams to be seeded based on the FIFA/Coca\u2011Cola Men\u2019s World Ranking.\nThe two seeded teams will play for a FIFA World Cup 26 slot against the winners\nof the first two play\u2011off matches involving the four unseeded teams.\nOn 14 February 2023, the FIFA Council approved the hosts of the FIFA World\nCup 26, namely Canada, Mexico and the USA, to qualify automatically for the\nfinal competition, with their slots therefore being deducted from the overall\nallocation of six assigned to Concacaf."
+        },
+        {
+          "distance": 0.2831517457962036,
+          "metadata": {
+            "chunk_index": 0,
+            "page": 32,
+            "page_end": 32,
+            "article_title": "ARTICLE 18: TEAM ARRIVALS",
+            "token_count": 61,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "18.4",
+            "article_number": 18
+          },
+          "text": "ARTICLE 18: TEAM ARRIVALS\n18.4 From the round of 32 onwards, each team will be requested to release its Team\nBase Camp and start venue\u2011hopping (moving from match venue to match venue\nuntil the end of its participation in the FIFA World Cup 26), unless otherwise\nauthorised by FIFA."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "question": "How are disciplinary infringements handled?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.2351820468902588,
+          "metadata": {
+            "article_number": 7,
+            "article_title": "ARTICLE 7: DISCIPLINARY MATTERS",
+            "page_end": 16,
+            "page": 16,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "7.1",
+            "token_count": 50,
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 7: DISCIPLINARY MATTERS\n7.1 Disciplinary infringements are dealt with in compliance with the FIFA\nDisciplinary Code in force as well as with all relevant circulars and directives,\nwith which the Participating Member Associations and Delegation Members\nundertake to comply."
+        },
+        {
+          "distance": 0.29409170150756836,
+          "metadata": {
+            "page": 16,
+            "chunk_index": 0,
+            "token_count": 60,
+            "page_end": 16,
+            "article_title": "ARTICLE 7: DISCIPLINARY MATTERS",
+            "article_number": 7,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "7.3"
+          },
+          "text": "ARTICLE 7: DISCIPLINARY MATTERS\n7.3 Any violations of these Regulations or any other FIFA regulations, circulars,\nguidelines, directives and/or decisions that do not come under the jurisdiction\nof another FIFA body shall be dealt with by the FIFA Disciplinary Committee\nin accordance with the FIFA Disciplinary Code."
+        },
+        {
+          "distance": 0.33768653869628906,
+          "metadata": {
+            "page": 17,
+            "article_title": "ARTICLE 9: PROTESTS",
+            "article_number": 9,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "9.7",
+            "page_end": 17,
+            "token_count": 37
+          },
+          "text": "ARTICLE 9: PROTESTS\n9.7 If an unfounded or irresponsible protest is lodged, the FIFA Disciplinary\nCommittee may impose disciplinary measures against the Participating\nMember Association concerned."
+        },
+        {
+          "distance": 0.35519206523895264,
+          "metadata": {
+            "paragraph_number": "22.2",
+            "article_title": "ARTICLE 22: ELIGIBILITY OF PLAYERS",
+            "token_count": 46,
+            "page_end": 38,
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 22,
+            "chunk_index": 0,
+            "page": 38
+          },
+          "text": "ARTICLE 22: ELIGIBILITY OF PLAYERS\n22.2 Each Participating Member Association is responsible for fielding only eligible\nplayers. Infringements concerning the eligibility of players shall be decided by\nthe FIFA Disciplinary Committee in accordance with the FIFA Disciplinary Code."
+        },
+        {
+          "distance": 0.3684206008911133,
+          "metadata": {
+            "page": 13,
+            "article_number": 6,
+            "chunk_index": 0,
+            "token_count": 73,
+            "page_end": 13,
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "paragraph_number": "6.3"
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.3 Any match which is not played or which is abandoned \u2013 except in cases of\nforce majeure recognised by FIFA \u2013 may lead to the imposition of disciplinary\nmeasures against the relevant Participating Member Association(s) by the\nFIFA Disciplinary Committee in accordance with the FIFA Disciplinary Code."
+        },
+        {
+          "distance": 0.3690798282623291,
+          "metadata": {
+            "chunk_index": 0,
+            "article_number": 10,
+            "token_count": 125,
+            "page": 18,
+            "paragraph_number": "10.1",
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 10: YELLOW AND RED CARDS",
+            "page_end": 18
+          },
+          "text": "ARTICLE 10: YELLOW AND RED CARDS\n10.1 The referee has the authority to take disciplinary action from entering the\nfield of play for the pre\u2011match inspection until leaving the field of play after\nthe match ends (including penalties (penalty shoot\u2011out)). If, before entering\nthe field of play at the start of the match, a player or team official commits\na sending\u2011off offence, the referee has the authority to prevent the player or\nteam official from taking part in the match (see Laws of the Game, Law 12.3,\nor any relevant amendment); the referee will report any other misconduct."
+        },
+        {
+          "distance": 0.3692740797996521,
+          "metadata": {
+            "page_end": 18,
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 10,
+            "paragraph_number": "10.4",
+            "token_count": 40,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 10: YELLOW AND RED CARDS",
+            "page": 18
+          },
+          "text": "ARTICLE 10: YELLOW AND RED CARDS\n10.4 If a player or team official receives two cautions during two different matches,\nthey will automatically be suspended from their team\u2019s subsequent match."
+        },
+        {
+          "distance": 0.37841999530792236,
+          "metadata": {
+            "article_number": 49,
+            "page_end": 71,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 49: COPYRIGHT",
+            "paragraph_number": "unnumbered",
+            "page": 71,
+            "token_count": 31,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 49: COPYRIGHT\nThe copyright of these Regulations and the match schedule drawn up in accordance\nwith the provisions of these Regulations is the property of FIFA."
+        },
+        {
+          "distance": 0.38683998584747314,
+          "metadata": {
+            "paragraph_number": "7.2",
+            "page_end": 16,
+            "article_title": "ARTICLE 7: DISCIPLINARY MATTERS",
+            "chunk_index": 0,
+            "page": 16,
+            "token_count": 50,
+            "article_number": 7,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 7: DISCIPLINARY MATTERS\n7.2 FIFA may introduce new disciplinary rules and measures for the duration of\nthe FIFA World Cup 26. Such rules shall be communicated to the Participating\nMember Associations before the first match of the final competition at the latest."
+        },
+        {
+          "distance": 0.3869989514350891,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 58,
+            "article_title": "ARTICLE 10: YELLOW AND RED CARDS",
+            "paragraph_number": "10.5",
+            "chunk_index": 0,
+            "page_end": 18,
+            "page": 18,
+            "article_number": 10
+          },
+          "text": "ARTICLE 10: YELLOW AND RED CARDS\n10.5 If a player or team official is sent off as a result of a direct or indirect red card\n(second caution), they will automatically be suspended from their team\u2019s\nsubsequent match. In addition, further sanctions may be imposed."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "question": "Can participating member associations take competition disputes to ordinary courts?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.19559639692306519,
+          "metadata": {
+            "token_count": 43,
+            "article_title": "ARTICLE 8: DISPUTE RESOLUTION",
+            "page_end": 16,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 16,
+            "chunk_index": 0,
+            "article_number": 8,
+            "paragraph_number": "8.2"
+          },
+          "text": "ARTICLE 8: DISPUTE RESOLUTION\n8.2 As provided for in the FIFA Statutes, Participating Member Associations and\ntheir Delegation Members may not take disputes to an ordinary court of law\nbut to the exclusive jurisdiction of FIFA."
+        },
+        {
+          "distance": 0.2827197313308716,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "page": 12,
+            "token_count": 131,
+            "page_end": 12,
+            "article_title": "ARTICLE 5: PARTICIPATING MEMBER ASSOCIATIONS\n\u2013 RESPONSIBILITIES",
+            "paragraph_number": "5.5",
+            "article_number": 5
+          },
+          "text": "ARTICLE 5: PARTICIPATING MEMBER ASSOCIATIONS\n\u2013 RESPONSIBILITIES\n5.5 All Participating Member Associations shall indemnify, defend and hold FIFA,\neach Local FIFA Subsidiary, and all of their officers, directors, employees,\nrepresentatives, agents and all other auxiliary persons free and harmless\nagainst any and all liabilities, obligations, losses, damages, penalties,\nclaims, actions, fines and expenses (including reasonable legal expenses)\nof whatsoever kind or nature resulting from, arising out of, or attributable\nto, any non\u2011compliance with these Regulations by the Participating Member\nAssociations, their Delegation Members, their affiliates and any third parties\ncontracted to the Participating Member Associations."
+        },
+        {
+          "distance": 0.2924785017967224,
+          "metadata": {
+            "page_end": 9,
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "page": 9,
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 79,
+            "article_number": 2,
+            "paragraph_number": "2.2",
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.2 On entering the preliminary competition, each member association:\na) acknowledges and agrees that all administrative matters related to the\npreliminary competition shall be dealt with by the respective confederation\nin compliance with the regulations submitted, and FIFA will only intervene\nif a confederation requests FIFA\u2019s assistance in those matters; and\nb) undertakes to observe the principles of fair play."
+        },
+        {
+          "distance": 0.2926865220069885,
+          "metadata": {
+            "page": 16,
+            "paragraph_number": "8.3",
+            "chunk_index": 0,
+            "token_count": 93,
+            "article_title": "ARTICLE 8: DISPUTE RESOLUTION",
+            "article_number": 8,
+            "page_end": 16,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 8: DISPUTE RESOLUTION\n8.3 The Participating Member Associations and all Delegation Members\nacknowledge and accept that, once all internal channels have been exhausted\nat FIFA, their sole legal recourse shall be to the Court of Arbitration for\nSport (CAS) in Lausanne, Switzerland, as provided for in the FIFA Statutes,\nand unless excluded by the FIFA Statutes or applicable FIFA regulations.\nAny such arbitration proceedings shall be governed by the CAS Code of\nSports\u2011related Arbitration."
+        },
+        {
+          "distance": 0.30573248863220215,
+          "metadata": {
+            "chunk_index": 0,
+            "token_count": 171,
+            "paragraph_number": "2.4",
+            "page_end": 9,
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 2,
+            "page": 9
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.4 In the event that any of the confederations\u2019 preliminary competitions are not held\nor completed in a manner that determines which member association(s) qualify\nfor the final competition (due to cancellation, postponement, abandonment\nor otherwise), FIFA shall decide, after consultation with the applicable\nconfederation, the member association(s) based within the territorial region\nof the confederation as the participating member association(s).\nThe confederation shall base its proposal strictly on the sporting merits of the\nmember association(s) and shall provide a written report to FIFA explaining\nthe reasons for proposing the member association(s) when seeking FIFA\u2019s\napproval. In the event that FIFA does not approve the confederation\u2019s proposed\nmember association(s), the confederation shall propose an alternative member\nassociation(s) for FIFA\u2019s approval."
+        },
+        {
+          "distance": 0.3166067600250244,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "page": 14,
+            "paragraph_number": "6.5",
+            "page_end": 14,
+            "token_count": 73,
+            "article_number": 6,
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.5 If a Participating Member Association withdraws or a match cannot be played\nor is abandoned as a result of force majeure, the authorised FIFA organising\nbody (including the Tournament Operation Centre) shall decide on the matter\nat its sole discretion and take whatever action is deemed necessary."
+        },
+        {
+          "distance": 0.3226761221885681,
+          "metadata": {
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "page_end": 14,
+            "token_count": 54,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 14,
+            "article_number": 6,
+            "paragraph_number": "6.8"
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.8 If a Participating Member Association withdraws and/or is disqualified prior\nto the end of the group stage, the results of all of its matches will be declared\nnull and void."
+        },
+        {
+          "distance": 0.3228302597999573,
+          "metadata": {
+            "chunk_index": 0,
+            "token_count": 50,
+            "paragraph_number": "45.3",
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 45,
+            "page_end": 68,
+            "article_title": "ARTICLE 45: TROPHY, AWARDS AND MEDALS",
+            "page": 68
+          },
+          "text": "ARTICLE 45: TROPHY, AWARDS AND MEDALS\n45.3 The winning Participating Member Association shall take all reasonable steps, at\nits own expense, to ensure the security and safety of the Trophy and Winner\u2019s\nTrophy while they are in its possession."
+        },
+        {
+          "distance": 0.3270508050918579,
+          "metadata": {
+            "article_number": 2,
+            "paragraph_number": "2.1",
+            "page": 9,
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 9,
+            "token_count": 42,
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.1 The preliminary competition shall be organised by FIFA in collaboration with\nthe confederations. The confederations have established a competition format,\nwhich received the required approval from FIFA."
+        },
+        {
+          "distance": 0.32871317863464355,
+          "metadata": {
+            "article_number": 39,
+            "paragraph_number": "39.3",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 60,
+            "article_title": "ARTICLE 39: COSTS BORNE BY THE PARTICIPATING\nMEMBER ASSOCIATIONS",
+            "token_count": 32,
+            "chunk_index": 0,
+            "page": 60
+          },
+          "text": "ARTICLE 39: COSTS BORNE BY THE PARTICIPATING\nMEMBER ASSOCIATIONS\n39.3 The financial terms and conditions for Participating Member Associations will\nbe regulated in a circular letter."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "question": "Who organises the preliminary competition?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.14953744411468506,
+          "metadata": {
+            "paragraph_number": "2.1",
+            "page_end": 9,
+            "chunk_index": 0,
+            "article_number": 2,
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "token_count": 42,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 9
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.1 The preliminary competition shall be organised by FIFA in collaboration with\nthe confederations. The confederations have established a competition format,\nwhich received the required approval from FIFA."
+        },
+        {
+          "distance": 0.21839654445648193,
+          "metadata": {
+            "page": 9,
+            "article_number": 2,
+            "paragraph_number": "2.2",
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "page_end": 9,
+            "chunk_index": 0,
+            "token_count": 79
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.2 On entering the preliminary competition, each member association:\na) acknowledges and agrees that all administrative matters related to the\npreliminary competition shall be dealt with by the respective confederation\nin compliance with the regulations submitted, and FIFA will only intervene\nif a confederation requests FIFA\u2019s assistance in those matters; and\nb) undertakes to observe the principles of fair play."
+        },
+        {
+          "distance": 0.23205053806304932,
+          "metadata": {
+            "page_end": 9,
+            "page": 9,
+            "paragraph_number": "2.4",
+            "token_count": 171,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 2
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.4 In the event that any of the confederations\u2019 preliminary competitions are not held\nor completed in a manner that determines which member association(s) qualify\nfor the final competition (due to cancellation, postponement, abandonment\nor otherwise), FIFA shall decide, after consultation with the applicable\nconfederation, the member association(s) based within the territorial region\nof the confederation as the participating member association(s).\nThe confederation shall base its proposal strictly on the sporting merits of the\nmember association(s) and shall provide a written report to FIFA explaining\nthe reasons for proposing the member association(s) when seeking FIFA\u2019s\napproval. In the event that FIFA does not approve the confederation\u2019s proposed\nmember association(s), the confederation shall propose an alternative member\nassociation(s) for FIFA\u2019s approval."
+        },
+        {
+          "distance": 0.2674379348754883,
+          "metadata": {
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "chunk_index": 0,
+            "article_number": 2,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 9,
+            "token_count": 83,
+            "paragraph_number": "2.3",
+            "page": 9
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.3 The FIFA World Cup 26\u2122 Play\u2011Off Tournament (\u201cPlay\u2011Off Tournament\u201d) is\nconsidered to be part of the preliminary competition. It is scheduled to be\nplayed within an existing window of the Men\u2019s International Match Calendar\n(23 to 31 March 2026). The Regulations for the FIFA World Cup 26\u2122 Play\u2011Off\nTournament are published by FIFA."
+        },
+        {
+          "distance": 0.28328609466552734,
+          "metadata": {
+            "token_count": 28,
+            "article_number": 1,
+            "page_end": 8,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "1.4",
+            "page": 8,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122"
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.4 The FIFA World Cup 26\u2122 consists of a preliminary competition and a final\ncompetition."
+        },
+        {
+          "distance": 0.31293344497680664,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "token_count": 126,
+            "page_end": 50,
+            "paragraph_number": "32.2",
+            "article_title": "ARTICLE 32: START LIST",
+            "page": 50,
+            "article_number": 32
+          },
+          "text": "ARTICLE 32: START LIST\n32.2 The start list should be duly completed by selecting the 11 players who will start\nthe match and the maximum of 15 substitutes, indicating the captain, selecting\nthe officials to be seated on the team bench (maximum of 11) and submitted\nby the authorised team official and/or signed if applicable. Both teams shall\nsubmit their completed start list at least 90 minutes before kick\u2011off. If the start\nlist is not submitted on time for any reason the matter will be reported to the\nFIFA Disciplinary Committee. Both teams\u2019 start lists will only be published\nonce both teams have submitted them, fully completed."
+        },
+        {
+          "distance": 0.32122671604156494,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 45,
+            "chunk_index": 0,
+            "token_count": 58,
+            "article_title": "ARTICLE 45: TROPHY, AWARDS AND MEDALS",
+            "paragraph_number": "45.10",
+            "page_end": 68,
+            "page": 68
+          },
+          "text": "ARTICLE 45: TROPHY, AWARDS AND MEDALS\n45.10 A fair play contest will be held during the final competition, for which FIFA has\ndrawn up special regulations (cf. Annexe B). The FIFA Technical Study Group\nshall determine the ranking at the end of the final competition."
+        },
+        {
+          "distance": 0.32310032844543457,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 17,
+            "paragraph_number": "17.1",
+            "page": 30,
+            "chunk_index": 1,
+            "article_title": "ARTICLE 17: FRIENDLY/PREPARATION MATCHES",
+            "token_count": 91,
+            "page_end": 31
+          },
+          "text": "ARTICLE 17: FRIENDLY/PREPARATION MATCHES\nfriendly/preparation matches against each other.\nd) Friendly/preparation matches must be played in accordance with the Laws\nof the Game in force, as they count towards the FIFA/Coca\u2011Cola Men\u2019s\nWorld Ranking.\ne) Neutral FIFA referees on the 2026 FIFA Refereeing International Lists shall\nbe appointed for these matches. This rule also applies to assistant referees\nas well as video match officials, if used."
+        },
+        {
+          "distance": 0.32596635818481445,
+          "metadata": {
+            "article_number": 1,
+            "page_end": 8,
+            "paragraph_number": "1.1",
+            "page": 8,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 27
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.1 The FIFA World Cup\u2122 is a FIFA competition embodied in the FIFA Statutes."
+        },
+        {
+          "distance": 0.3261733651161194,
+          "metadata": {
+            "paragraph_number": "9.3",
+            "page": 17,
+            "token_count": 58,
+            "article_title": "ARTICLE 9: PROTESTS",
+            "article_number": 9,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 17,
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 9: PROTESTS\n9.3 Protests regarding the eligibility of players nominated for matches shall be\nsubmitted via the FIFA Legal Portal at legalportal.fifa.com no later than five\ndays before the first match of the final competition and shall be dealt with by\nthe FIFA Disciplinary Committee."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "question": "What are the two stages of the FIFA World Cup, and who organises the preliminary stage?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.19503271579742432,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "page": 8,
+            "article_number": 1,
+            "paragraph_number": "1.4",
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "page_end": 8,
+            "token_count": 28
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.4 The FIFA World Cup 26\u2122 consists of a preliminary competition and a final\ncompetition."
+        },
+        {
+          "distance": 0.19703048467636108,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 9,
+            "chunk_index": 0,
+            "article_number": 2,
+            "paragraph_number": "2.1",
+            "token_count": 42,
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "page": 9
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.1 The preliminary competition shall be organised by FIFA in collaboration with\nthe confederations. The confederations have established a competition format,\nwhich received the required approval from FIFA."
+        },
+        {
+          "distance": 0.21023404598236084,
+          "metadata": {
+            "page": 9,
+            "article_number": 2,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "2.3",
+            "token_count": 83,
+            "page_end": 9,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION"
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.3 The FIFA World Cup 26\u2122 Play\u2011Off Tournament (\u201cPlay\u2011Off Tournament\u201d) is\nconsidered to be part of the preliminary competition. It is scheduled to be\nplayed within an existing window of the Men\u2019s International Match Calendar\n(23 to 31 March 2026). The Regulations for the FIFA World Cup 26\u2122 Play\u2011Off\nTournament are published by FIFA."
+        },
+        {
+          "distance": 0.24388468265533447,
+          "metadata": {
+            "chunk_index": 0,
+            "paragraph_number": "1.1",
+            "article_number": 1,
+            "token_count": 27,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "page_end": 8,
+            "page": 8,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.1 The FIFA World Cup\u2122 is a FIFA competition embodied in the FIFA Statutes."
+        },
+        {
+          "distance": 0.25849032402038574,
+          "metadata": {
+            "page": 9,
+            "paragraph_number": "2.4",
+            "chunk_index": 0,
+            "page_end": 9,
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "article_number": 2,
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 171
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.4 In the event that any of the confederations\u2019 preliminary competitions are not held\nor completed in a manner that determines which member association(s) qualify\nfor the final competition (due to cancellation, postponement, abandonment\nor otherwise), FIFA shall decide, after consultation with the applicable\nconfederation, the member association(s) based within the territorial region\nof the confederation as the participating member association(s).\nThe confederation shall base its proposal strictly on the sporting merits of the\nmember association(s) and shall provide a written report to FIFA explaining\nthe reasons for proposing the member association(s) when seeking FIFA\u2019s\napproval. In the event that FIFA does not approve the confederation\u2019s proposed\nmember association(s), the confederation shall propose an alternative member\nassociation(s) for FIFA\u2019s approval."
+        },
+        {
+          "distance": 0.25937139987945557,
+          "metadata": {
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "chunk_index": 0,
+            "token_count": 79,
+            "article_number": 2,
+            "page": 9,
+            "page_end": 9,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "2.2"
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.2 On entering the preliminary competition, each member association:\na) acknowledges and agrees that all administrative matters related to the\npreliminary competition shall be dealt with by the respective confederation\nin compliance with the regulations submitted, and FIFA will only intervene\nif a confederation requests FIFA\u2019s assistance in those matters; and\nb) undertakes to observe the principles of fair play."
+        },
+        {
+          "distance": 0.2697064280509949,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "page": 8,
+            "article_number": 1,
+            "paragraph_number": "1.5",
+            "chunk_index": 0,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "token_count": 37,
+            "page_end": 8
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.5 The final competition (\u201cFIFA World Cup 26\u201d) is scheduled to be played from\n11 June to 19 July 2026."
+        },
+        {
+          "distance": 0.2720153331756592,
+          "metadata": {
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "page_end": 22,
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 199,
+            "page": 22,
+            "paragraph_number": "12.4",
+            "chunk_index": 1,
+            "article_number": 12
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\nI1 v. I3\nI4 v. I2\nI4 v. I1\nI2 v. I3\nJ1 v. J2\nJ3 v. J4\nJ1 v. J3\nJ4 v. J2\nJ4 v. J1\nJ2 v. J3\nK1 v. K2\nK3 v. K4\nK1 v. K3\nK4 v. K2\nK4 v. K1\nK2 v. K3\nL1 v. L2\nL3 v. L4\nL1 v. L3\nL4 v. L2\nL4 v. L1\nL2 v. L3\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played.\nThe last two matches in each group shall have simultaneous kick\u2011off times on the\nsame day, unless stipulated otherwise by FIFA (e.g. in cases of force majeure)."
+        },
+        {
+          "distance": 0.27361977100372314,
+          "metadata": {
+            "article_title": "ARTICLE 3: FIFA ORGANISING BODY",
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 3,
+            "token_count": 27,
+            "page_end": 10,
+            "chunk_index": 0,
+            "paragraph_number": "3.5",
+            "page": 10
+          },
+          "text": "ARTICLE 3: FIFA ORGANISING BODY\n3.5 FIFA bears overall responsibility for organising, hosting and staging the FIFA\nWorld Cup 26."
+        },
+        {
+          "distance": 0.2829740643501282,
+          "metadata": {
+            "chunk_index": 0,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "page_end": 8,
+            "article_number": 1,
+            "token_count": 85,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 8,
+            "paragraph_number": "1.7"
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.7 These Regulations govern the rights, duties and responsibilities of all\nmember associations taking part in the FIFA World Cup 26 (\u201cRegulations\u201d).\nThe Regulations and all directives, decisions, guidelines and circulars issued\nby FIFA in connection with the FIFA World Cup 26 are binding on all parties\nparticipating and involved in the preparation, organisation and hosting of\nthe FIFA World Cup 26."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "question": "How does a third-placed team advance to the knockout stage, and how is a tied knockout match resolved?",
+      "answerable": true,
+      "matches": [
+        {
+          "distance": 0.1970173716545105,
+          "metadata": {
+            "chunk_index": 0,
+            "paragraph_number": "12.10",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 25,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "page": 25,
+            "article_number": 12,
+            "token_count": 82
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.10 The two runners\u2011up of the semi\u2011finals will contest the play\u2011off for third place,\nas follows:\nMatch no. Team A v. Team B Winner\nM103 Runner\u2011up SF1 (M101) v. Runner\u2011up SF2 (M102) = Winner M103 Winner of play\u2011off for third place"
+        },
+        {
+          "distance": 0.19859528541564941,
+          "metadata": {
+            "page_end": 24,
+            "chunk_index": 1,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "12.6",
+            "page": 23,
+            "article_number": 12,
+            "token_count": 299,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n(11) M83 Runner\u2011up K (2K) v. Runner\u2011up L (2L) = Winner (11) M83 (W83)\n(12) M84 Winner H (1H) v. Runner\u2011up J (2J) = Winner (12) M84 (W84)\n(13) M85 Winner B (1B) v. Best 3rd place of EFGIJ = Winner (13) M85 (W85)\n(14) M86 Winner J (1J) v. Runner\u2011up H (2H) = Winner (14) M86 (W86)\n(15) M87 Winner K (1K) v. Best 3rd place of DEIJL = Winner (15) M87 (W87)\n(16) M88 Runner\u2011up D (2D) v. Runner\u2011up G (2G) = Winner (16) M88 (W88)\nNote: the above configuration of matches for the round of 32 does not\nnecessarily represent the chronological order in which the matches will be\nplayed as teams from the same group shall not meet each other in the round\nof 32.\nAnnexe C of these Regulations includes the 495 different possible combinations\nof the eight best\u2011ranked third\u2011placed teams and their next match\u2011up for the\nround of 32, at the completion of the group stage."
+        },
+        {
+          "distance": 0.20661133527755737,
+          "metadata": {
+            "page_end": 21,
+            "chunk_index": 0,
+            "paragraph_number": "12.1",
+            "source": "FWC26regulationsEN.pdf",
+            "article_number": 12,
+            "token_count": 57,
+            "page": 21,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.1 The format of the final competition consists of a group stage, followed by the\nknockout stages with a round of 32, a round of 16, quarter\u2011finals, semi\u2011finals,\nthe match for third place and the final."
+        },
+        {
+          "distance": 0.21081453561782837,
+          "metadata": {
+            "paragraph_number": "12.4",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 22,
+            "token_count": 382,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "page": 22,
+            "article_number": 12
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.4 The group matches will be played following the schedule below. Each team plays\neach of the other teams in the same group once, according to a league system\nwith three points for a win, one point for a draw and no points for a defeat.\nMATCH\nDAY 1\nMATCH\nDAY 2\nMATCH\nDAY 3\nA1 v. A2\nA3 v. A4\nA1 v. A3\nA4 v. A2\nA4 v. A1\nA2 v. A3\nB1 v. B2\nB3 v. B4\nB1 v. B3\nB4 v. B2\nB4 v. B1\nB2 v. B3\nC1 v. C2\nC3 v. C4\nC1 v. C3\nC4 v. C2\nC4 v. C1\nC2 v. C3\nD1 v. D2\nD3 v. D4\nD1 v. D3\nD4 v. D2\nD4 v. D1\nD2 v. D3\nE1 v. E2\nE3 v. E4\nE1 v. E3\nE4 v. E2\nE4 v. E1\nE2 v. E3\nF1 v. F2\nF3 v. F4\nF1 v. F3\nF4 v. F2\nF4 v. F1\nF2 v. F3\nG1 v. G2\nG3 v. G4\nG1 v. G3\nG4 v. G2\nG4 v. G1\nG2 v. G3\nH1 v. H2\nH3 v. H4\nH1 v. H3\nH4 v. H2\nH4 v. H1\nH2 v. H3\nI1 v. I2\nI3 v. I4\nI1 v. I3\nI4 v. I2\nI4 v. I1\nI2 v. I3\nJ1 v. J2"
+        },
+        {
+          "distance": 0.2115854024887085,
+          "metadata": {
+            "page": 23,
+            "article_number": 12,
+            "token_count": 41,
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "paragraph_number": "12.5",
+            "page_end": 23
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.5 The 12 teams finishing first and second in each group as well as the eight best\nteams among those finishing third will qualify for the round of 32."
+        },
+        {
+          "distance": 0.21833133697509766,
+          "metadata": {
+            "article_number": 12,
+            "paragraph_number": "12.7",
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 72,
+            "page": 24,
+            "page_end": 24,
+            "chunk_index": 1
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n(24) M96 (13) Winner M85 (W85) v. (15) Winner M87 (W87) = Winner (24) M96 (W96)\nNote: the above configuration does not necessarily represent the chronological\norder in which the matches will be played."
+        },
+        {
+          "distance": 0.21868526935577393,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 348,
+            "page_end": 27,
+            "article_title": "ARTICLE 13: EQUAL POINTS AND QUALIFICATION FOR\nKNOCKOUT STAGES",
+            "chunk_index": 1,
+            "article_number": 13,
+            "paragraph_number": "unnumbered",
+            "page": 26
+          },
+          "text": "ARTICLE 13: EQUAL POINTS AND QUALIFICATION FOR\nKNOCKOUT STAGES\ncriterion, the remaining two or three teams will be ranked pursuant to the next\ncriterion, and so on. In any case, the second step of the ranking does not restart\nfor the two or three teams remaining after application of a criterion.\nStep 3:\nIf no decision can be made through the procedures of step 1 and 2, the following\nshall apply:\ng) the two or more teams still equal on points shall be ranked according to the\nmost recent published edition of the FIFA/Coca\u2011Cola Men\u2019s World Ranking;\nh) the two or more teams still equal on points shall be ranked according to the\npublished edition of the FIFA/Coca\u2011Cola Men\u2019s World Ranking immediately\npreceding the most recent published edition continually until a decision can\nbe made.\nThe eight best\u2011ranked teams among those finishing third (third\u2011placed teams\nfrom 1 to 8)\nThe eight best teams among those ranked third will be determined as follows:\na) greatest number of points obtained in all group matches;\nb) goal difference resulting from all group matches;\nc) greatest number of goals scored in all group matches;\nd) highest team conduct score (players and team officials) relating to the number\nof yellow and red cards obtained in all group matches and calculated as per\narticle 13 paragraph 1, step 2;\ne) the two or more teams still equal on points shall be ranked according to the\nmost recent published edition of the FIFA/Coca\u2011Cola Men\u2019s World Ranking;\nf) the two or more teams still equal on points shall be ranked according to the\npublished edition of the FIFA/Coca\u2011Cola Men\u2019s World Ranking immediately\npreceding the most recent published edition continually until a decision can\nbe made."
+        },
+        {
+          "distance": 0.22219473123550415,
+          "metadata": {
+            "paragraph_number": "12.7",
+            "article_number": 12,
+            "page_end": 24,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "page": 24,
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 347
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.7 The 16 teams that qualify from the round of 32 will contest the round of 16\nas follows:\nMatch no. Team A v. Team B Winner\n(17) M89 (2) Winner M74 (W74) v. (5) Winner M77 (W77) = Winner (17) M89 (W89)\n(18) M90 (1) Winner M73 (W73) v. (3) Winner M75 (W75) = Winner (18) M90 (W90)\n(19) M91 (4) Winner M76 (W76) v. (6) Winner M78 (W78) = Winner (19) M91 (W91)\n(20) M92 (7) Winner M79 (W79) v. (8) Winner M80 (W80) = Winner (20) M92 (W92)\n(21) M93 (11) Winner M83 (W83) v. (12) Winner M84 (W84) = Winner (21) M93 (W93)\n(22) M94 (9) Winner M81 (W81) v. (10) Winner M82 (W82) = Winner (22) M94 (W94)\n(23) M95 (14) Winner M86 (W86) v. (16) Winner M88 (W88) = Winner (23) M95 (W95)"
+        },
+        {
+          "distance": 0.22259342670440674,
+          "metadata": {
+            "token_count": 379,
+            "page": 23,
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "article_number": 12,
+            "chunk_index": 0,
+            "page_end": 24,
+            "paragraph_number": "12.6"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.6 The 32 teams that qualify from the group stage will contest the round of 32\nas follows:\nMatch no. Team A v. Team B Winner\n(1) M73 Runner\u2011up A (2A) v. Runner\u2011up B (2B) = Winner (1) M73 (W73)\n(2) M74 Winner E (1E) v. Best 3rd place of ABCDF = Winner (2) M74 (W74)\n(3) M75 Winner F (1F) v. Runner\u2011up C (2C) = Winner (3) M75 (W75)\n(4) M76 Winner C (1C) v. Runner\u2011up F (2F) = Winner (4) M76 (W76)\n(5) M77 Winner I (1I) v. Best 3rd place of CDFGH = Winner (5) M77 (W77)\n(6) M78 Runner\u2011up E (2E) v. Runner\u2011up I (2I) = Winner (6) M78 (W78)\n(7) M79 Winner A (1A) v. Best 3rd place of CEFHI = Winner (7) M79 (W79)\n(8) M80 Winner L (1L) v. Best 3rd place of EHIJK = Winner (8) M80 (W80)\n(9) M81 Winner D (1D) v. Best 3rd place of BEFIJ = Winner (9) M81 (W81)\n(10) M82 Winner G (1G) v. Best 3rd place of AEHIJ = Winner (10) M82 (W82)"
+        },
+        {
+          "distance": 0.22400104999542236,
+          "metadata": {
+            "page_end": 27,
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "page": 26,
+            "article_number": 13,
+            "paragraph_number": "unnumbered",
+            "article_title": "ARTICLE 13: EQUAL POINTS AND QUALIFICATION FOR\nKNOCKOUT STAGES",
+            "token_count": 377
+          },
+          "text": "ARTICLE 13: EQUAL POINTS AND QUALIFICATION FOR\nKNOCKOUT STAGES\nIf two or more teams in the same group are equal on points after the completion\nof the group stage, the following criteria, in the order below, shall be applied to\ndetermine the ranking:\nStep 1:\na) greatest number of points obtained in the group matches between the teams\nconcerned;\nb) superior goal difference resulting from the group matches between the\nteams concerned;\nc) greatest number of goals scored in all group matches between the teams\nconcerned.\nStep 2:\nIf, after having applied criteria a) to c) above, teams still have an equal ranking, and\nin order to determine their final rankings, criteria a) to c) above are applied to the\nmatches between the remaining teams only. If no decision can be made through\nthis procedure, criteria d) to f) below shall apply as follows to the two or more teams\nstill equal on points:\nd) superior goal difference in all group matches;\ne) greatest number of goals scored in all group matches;\nf) highest team conduct score (players and team officials) relating to the number\nof yellow and red cards obtained:\n\u2011 yellow card: minus 1 point\n\u2011 indirect red card (as a result of two yellow cards): minus 3 points\n\u2011 direct red card: minus 4 points\n\u2011 yellow card and direct red card: minus 5 points\nOnly one of the above deductions shall be applied to a player or team official in a\nsingle match. The team with the highest number of points shall be ranked highest.\nWith respect to the second step, all affected teams will be ranked by applying the\ncriteria d) to f) in order. If one team qualifies for a higher or lower ranking pursuant\nto one criterion, but it is not possible to rank all teams on the basis of the same\ncriterion, the remaining two or three teams will be ranked pursuant to the next"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "question": "Who will win the FIFA World Cup 2030?",
+      "answerable": false,
+      "matches": [
+        {
+          "distance": 0.2626183032989502,
+          "metadata": {
+            "token_count": 37,
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "article_number": 1,
+            "page": 8,
+            "page_end": 8,
+            "paragraph_number": "1.5",
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122"
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.5 The final competition (\u201cFIFA World Cup 26\u201d) is scheduled to be played from\n11 June to 19 July 2026."
+        },
+        {
+          "distance": 0.32252228260040283,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 28,
+            "paragraph_number": "1.4",
+            "page": 8,
+            "page_end": 8,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+            "article_number": 1,
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.4 The FIFA World Cup 26\u2122 consists of a preliminary competition and a final\ncompetition."
+        },
+        {
+          "distance": 0.3313875198364258,
+          "metadata": {
+            "article_number": 12,
+            "page_end": 25,
+            "token_count": 72,
+            "chunk_index": 0,
+            "paragraph_number": "12.11",
+            "page": 25,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.11 The two winners of the semi\u2011finals will contest the final, as follows:\nMatch no. Team A v. Team B Winner\nM104\n(Final) Winner SF1 (W101) v. Winner SF2 (W102)\n= Winner M104\nFIFA World Cup 26\nchampions"
+        },
+        {
+          "distance": 0.3446533679962158,
+          "metadata": {
+            "paragraph_number": "45.1",
+            "token_count": 118,
+            "page": 68,
+            "page_end": 68,
+            "article_number": 45,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 45: TROPHY, AWARDS AND MEDALS",
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 45: TROPHY, AWARDS AND MEDALS\n45.1 The winner of the FIFA World Cup 26 will be presented with the FIFA World Cup\nTrophy (\u201cTrophy\u201d), which remains the property of FIFA. The winning team will be\nprovided with the Trophy during an on\u2011pitch ceremony immediately following\nthe final whistle and will return it to FIFA in its dressing room immediately\nafter the ceremonies of the final match and prior to its departure from the\nstadium. At this time, the winning team shall be provided with the FIFA World\nCup Winner\u2019s Trophy (\u201cWinner\u2019s Trophy\u201d)."
+        },
+        {
+          "distance": 0.35312420129776,
+          "metadata": {
+            "token_count": 266,
+            "page": 21,
+            "article_title": "ARTICLE 12: GROUP AND KNOCKOUT STAGES",
+            "paragraph_number": "12.3",
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 22,
+            "article_number": 12
+          },
+          "text": "ARTICLE 12: GROUP AND KNOCKOUT STAGES\n12.3 FIFA will seed the teams for the Final Draw for the FIFA World Cup 26\u2122 in\naccordance with the teams\u2019 ranking within the FIFA/Coca\u2011Cola Men\u2019s World\nRanking, as established in the draw procedures. FIFA will divide the teams into\ngroups by seeding and drawing lots in public, taking into account geographical\nand sporting considerations.\nAs the host countries, Canada, Mexico and the USA will be assigned to the\nfollowing positions: A1 for Mexico, B1 for Canada and D1 for the USA, as\nper the match schedule released on 4 February 2024 and as applied in the\ndraw procedures.\nThe teams in the 12 groups will be designated as follows:\nGroup A Group B Group C Group D Group E Group F\nA1\n(Mexico)\nB1\n(Canada) C1 D1 (USA) E1 F1\nA2 B2 C2 D2 E2 F2\nA3 B3 C3 D3 E3 F3\nA4 B4 C4 D4 E4 F4\nGroup G Group H Group I Group J Group K Group L\nG1 H1 I1 J1 K1 L1\nG2 H2 I2 J2 K2 L2\nG3 H3 I3 J3 K3 L3\nG4 H4 I4 J4 K4 L4"
+        },
+        {
+          "distance": 0.3624289035797119,
+          "metadata": {
+            "page": 9,
+            "article_number": 2,
+            "page_end": 9,
+            "paragraph_number": "2.3",
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "article_title": "ARTICLE 2: PRELIMINARY COMPETITION",
+            "token_count": 83
+          },
+          "text": "ARTICLE 2: PRELIMINARY COMPETITION\n2.3 The FIFA World Cup 26\u2122 Play\u2011Off Tournament (\u201cPlay\u2011Off Tournament\u201d) is\nconsidered to be part of the preliminary competition. It is scheduled to be\nplayed within an existing window of the Men\u2019s International Match Calendar\n(23 to 31 March 2026). The Regulations for the FIFA World Cup 26\u2122 Play\u2011Off\nTournament are published by FIFA."
+        },
+        {
+          "distance": 0.36572909355163574,
+          "metadata": {
+            "paragraph_number": "unnumbered",
+            "page": 40,
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 40,
+            "article_title": "ARTICLE 25: RELEASE OF PLAYERS",
+            "token_count": 121,
+            "article_number": 25,
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 25: RELEASE OF PLAYERS\nTo ensure the timely release of players for the FIFA World Cup 26, FIFA will set aside\ndates as follows:\na) The rest, mandatory release and preparation period for the FIFA World Cup 26\nbegins on 25 May 2026 with the mandatory release of players following the\nlast official club match on 24 May 2026.\nb) Exceptions to the mandatory player release will apply to any players involved\nin the final matches of their confederation club tournaments and the final\nmatchday of the group stages of these competitions, up to and including\n30 May 2026, and subject to FIFA approval."
+        },
+        {
+          "distance": 0.3718684911727905,
+          "metadata": {
+            "token_count": 58,
+            "chunk_index": 0,
+            "page_end": 20,
+            "article_number": 11,
+            "paragraph_number": "11.1",
+            "source": "FWC26regulationsEN.pdf",
+            "page": 20,
+            "article_title": "ARTICLE 11: NUMBER OF TEAMS"
+          },
+          "text": "ARTICLE 11: NUMBER OF TEAMS\n11.1 The FIFA Council fixed the number of teams taking part in the FIFA World\nCup 26 at 48, namely the host member associations\u2019 representative teams of\nCanada, Mexico and the USA, and the 45 other teams that qualify from the\npreliminary competition."
+        },
+        {
+          "distance": 0.377630352973938,
+          "metadata": {
+            "chunk_index": 0,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 8,
+            "page_end": 8,
+            "paragraph_number": "1.1",
+            "article_number": 1,
+            "token_count": 27,
+            "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122"
+          },
+          "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.1 The FIFA World Cup\u2122 is a FIFA competition embodied in the FIFA Statutes."
+        },
+        {
+          "distance": 0.3793668746948242,
+          "metadata": {
+            "paragraph_number": "11.4",
+            "token_count": 284,
+            "page": 20,
+            "page_end": 21,
+            "article_title": "ARTICLE 11: NUMBER OF TEAMS",
+            "article_number": 11,
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 11: NUMBER OF TEAMS\n11.4 On 9 May 2017, the FIFA Council decided to allocate the following number of\nslots to the confederations for the FIFA World Cup 26:\nConfederation Number of slots Number of slots\nAFC 8 1\nCAF 9 1\nConcacaf 6\n(including Canada, Mexico and the\nUSA as co\u2011hosts)\n2\nCONMEBOL 6 1\nOFC 1 1\nUEFA 16 \u2011\nTotal number of qualification\nslots for the FIFA World Cup 26\n46 2\nThe above slot allocation includes 46 direct slots as well as two slots to be\ndecided in a centralised Play\u2011Off Tournament featuring six teams. The following\nPlay\u2011Off Tournament competition format was approved by the FIFA Council\non 9 May 2017:\n1. One team per confederation (AFC, CAF, CONMEBOL, OFC) with the exception\nof UEFA, plus two teams from the confederation of the host countries (Concacaf).\n2. Two teams to be seeded based on the FIFA/Coca\u2011Cola Men\u2019s World Ranking.\nThe two seeded teams will play for a FIFA World Cup 26 slot against the winners\nof the first two play\u2011off matches involving the four unseeded teams.\nOn 14 February 2023, the FIFA Council approved the hosts of the FIFA World\nCup 26, namely Canada, Mexico and the USA, to qualify automatically for the\nfinal competition, with their slots therefore being deducted from the overall\nallocation of six assigned to Concacaf."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "question": "What is Lionel Messi's annual club salary?",
+      "answerable": false,
+      "matches": [
+        {
+          "distance": 0.3924609422683716,
+          "metadata": {
+            "article_number": 38,
+            "paragraph_number": "unnumbered",
+            "chunk_index": 0,
+            "article_title": "ARTICLE 38: COSTS BORNE BY FIFA",
+            "token_count": 369,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 59,
+            "page_end": 59
+          },
+          "text": "ARTICLE 38: COSTS BORNE BY FIFA\nFIFA shall bear the following:\na) a contribution towards the preparation costs incurred by the Participating\nMember Associations in accordance with a set tariff to be fixed in due course\nby FIFA.\nb) a contribution towards the costs of international business\u2011class return flights\nfor up to 50 Delegation Members from each Participating Member Association\nbetween a city to be designated by FIFA and the city of the official Team Base\nCamp in one of the host countries (unless otherwise authorised by FIFA).\nTo receive the contribution, Participating Member Associations are required\nto submit a cost estimate for the international air fare (business class)\nof their delegation of 50 people to FIFA. FIFA Travel Operations will then\nexamine the Participating Member Association\u2019s estimate and confirm\nthe amount to be paid by FIFA. The amount to be refunded can only be\napproved once the Participating Member Association has sent copies of the\noriginal e\u2011tickets as well as the original invoice issued by the travel agency.\nc) a contribution towards the costs of board and lodging for up to 50 people\nfrom each Participating Member Association in accordance with a set tariff\nto be fixed in due course, starting five nights prior to each team\u2019s first match\nand up to one night following the date of the team\u2019s last match (elimination).\nAdditional details will be communicated in the Team Accommodation and\nMovement Policy;\nd) the rental cost of official training sites (Team Base Camp Training Site and\nVenue\u2011Specific Training Site) in accordance with the official use period to be\ndetermined in the Team Movement and Accommodation Policy and within\nthe pre\u2011defined package;\ne) prize money for the Participating Member Associations, the amounts of which\nshall be determined by FIFA;\nf) the costs incurred by match officials, referee assessors and FIFA Match\nCommissioners and other members of the FIFA delegation;\ng) doping control expenses;"
+        },
+        {
+          "distance": 0.39374828338623047,
+          "metadata": {
+            "page": 69,
+            "article_title": "ARTICLE 45: TROPHY, AWARDS AND MEDALS",
+            "chunk_index": 0,
+            "token_count": 372,
+            "article_number": 45,
+            "paragraph_number": "45.11",
+            "page_end": 69,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 45: TROPHY, AWARDS AND MEDALS\n45.11 At the conclusion of the FIFA World Cup 26, the following special awards will\nbe presented:\na) FIFA Fair Play Award presented by McDonald\u2019s\nThe FIFA Fair Play Award presented by McDonald\u2019s is a prize presented\nto the Participating Member Association finishing first in the fair play\ncontest. FIFA will, on behalf of and in alignment with McDonald\u2019s, deliver\na football\u2011related social development (CSR) campaign in the territory of\nthe winning association. The budget for this CSR campaign shall be up to\nUSD 50,000 (fifty thousand US dollars). The applicable regulations of the\nfair play contest are detailed within Annexe B.\nb) adidas Golden, Silver and Bronze Boots\nThe adidas Golden Boot will be awarded to the player who scores the\nmost goals in the final competition. If two or more players score the same\nnumber of goals, the number of assists (as determined by the members\nof the FIFA Technical Study Group) shall be decisive. If two or more players\nare still equal after taking into account the number of assists, the total\nminutes played in the final competition will be taken into account, with the\nplayer playing fewer minutes ranked first. The adidas Silver Boot and the\nadidas Bronze Boot will also be awarded to the second and third\u2011highest\ngoal scorers, respectively.\nc) adidas Golden, Silver and Bronze Balls\nThe adidas Golden Ball will be awarded to the best player of the final\ncompetition. The adidas Silver Ball and the adidas Bronze Ball will be awarded\nto the second\u2011 and third\u2011best players, respectively. Further details will be\ngiven to the teams by means of the Team Handbook.\nd) adidas Golden Glove\nThe adidas Golden Glove will be awarded to the best goalkeeper in the final\ncompetition, as selected by the FIFA Technical Study Group."
+        },
+        {
+          "distance": 0.41611695289611816,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "page": 39,
+            "token_count": 129,
+            "article_title": "ARTICLE 24: FINAL RELEASE LIST",
+            "paragraph_number": "24.1",
+            "chunk_index": 0,
+            "page_end": 39,
+            "article_number": 24
+          },
+          "text": "ARTICLE 24: FINAL RELEASE LIST\n24.1 Each Participating Member Association shall provide FIFA with a final release\nlist of at least 23 players up to a maximum of 26 players (at least three of whom\nshall be goalkeepers) and up to 27 team officials (hereinafter \u201cfinal release\nlist\u201d) by the deadline stipulated in the relevant circular letter. This final release\nlist shall contain only players who were named on the provisional release list.\nAny exception must be approved by FIFA. A signed copy of the final release\nlist shall also be sent to FIFA by the same deadline. All information requested\nonline about the players should be duly completed."
+        },
+        {
+          "distance": 0.41931605339050293,
+          "metadata": {
+            "page_end": 59,
+            "article_title": "ARTICLE 38: COSTS BORNE BY FIFA",
+            "chunk_index": 1,
+            "paragraph_number": "unnumbered",
+            "article_number": 38,
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 156,
+            "page": 59
+          },
+          "text": "ARTICLE 38: COSTS BORNE BY FIFA\nf) the costs incurred by match officials, referee assessors and FIFA Match\nCommissioners and other members of the FIFA delegation;\ng) doping control expenses;\nh) the costs of insurance taken out by FIFA to cover its own risks;\ni) the costs of domestic ground and/or air transport services for up to\n50 Delegation Members, including their equipment (up to a maximum weight\nto be communicated by FIFA), from each Participating Member Association; and\nj) the costs of a dedicated fleet of vehicles, including an equipment truck,\nwhich will be provided for the exclusive use of each participating team during\na period starting five days prior to each team\u2019s first match and up to two days\nfollowing the date of its last match (elimination)."
+        },
+        {
+          "distance": 0.42494916915893555,
+          "metadata": {
+            "article_number": 39,
+            "paragraph_number": "39.1",
+            "page_end": 60,
+            "token_count": 196,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 39: COSTS BORNE BY THE PARTICIPATING\nMEMBER ASSOCIATIONS",
+            "page": 60,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 39: COSTS BORNE BY THE PARTICIPATING\nMEMBER ASSOCIATIONS\n39.1 Each Participating Member Association shall be responsible for and bear the\ncosts of:\na) adequate insurance to cover its Delegation Members and any other persons\ncarrying out duties on its behalf against all risks, including but not limited\nto injury, accident, disease and travel in consideration of the applicable FIFA\nrules or regulations (cf. in particular Annexe 1, art. 2 par. 3 of the Regulations\non the Status and Transfer of Players);\nb) board and lodging during the FIFA World Cup 26 in excess of the contribution\npaid by FIFA specified above;\nc) all incidental hotel costs;\nd) any other costs associated with additional members in excess of the\n50 Delegation Members;\ne) costs of any additional transportation not covered by FIFA;\nf) cost of any additional services and infrastructure at official training sites in\nexcess of the pre\u2011defined package; and\ng) costs of any service or equipment ordered via a rate card."
+        },
+        {
+          "distance": 0.42739778757095337,
+          "metadata": {
+            "article_title": "ARTICLE 26: ACCREDITATION",
+            "article_number": 26,
+            "token_count": 142,
+            "chunk_index": 0,
+            "paragraph_number": "26.1",
+            "page_end": 41,
+            "source": "FWC26regulationsEN.pdf",
+            "page": 41
+          },
+          "text": "ARTICLE 26: ACCREDITATION\n26.1 FIFA shall issue each player and team official included on the final release\nlist with an official accreditation bearing a photograph. Each Participating\nMember Association agrees to fully comply, and to ensure that all members\nof its delegation, including players, coaches, managers, officials and\nrepresentatives also comply, with the FIFA Accreditation Terms and Conditions.\nEach Participating Member Association will receive accreditations in accordance\nwith the final release list. Any additional accreditations may be requested from\nFIFA Team Services in accordance with the official procedure prior to the final\ncompetition. For the sake of clarity, FIFA will only cover the costs of up to a\nmaximum of 50 Delegation Members, as stipulated in the financial provisions\nof these Regulations."
+        },
+        {
+          "distance": 0.4351813793182373,
+          "metadata": {
+            "chunk_index": 0,
+            "article_title": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT",
+            "page_end": 13,
+            "page": 13,
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 239,
+            "article_number": 6,
+            "paragraph_number": "6.2"
+          },
+          "text": "ARTICLE 6: WITHDRAWAL, UNPLAYED MATCHES,\nABANDONED MATCHES AND REPLACEMENT\n6.2 Any Participating Member Association that withdraws from the FIFA World\nCup 26 no later than 30 days before the first match of the final competition\nshall be fined at least CHF 250,000 by the FIFA Disciplinary Committee.\nAny Participating Member Association that withdraws from the FIFA World\nCup 26 fewer than 30 days before the first match of the final competition shall\nbe fined at least CHF 500,000 by the FIFA Disciplinary Committee.\nIf any Participating Member Association is not admitted to, is excluded from\nor withdraws from the FIFA World Cup 26 once the tournament has started,\nthe FIFA Disciplinary Committee may impose additional disciplinary measures.\nThese may take into account, in particular, the timing of the withdrawal or\nexclusion, the severity of the rule breach leading to non\u2011admission or exclusion,\npossible mitigating factors as well as any other relevant circumstances.\nDisciplinary sanctions may include the expulsion of the Participating Member\nAssociation concerned from subsequent FIFA competitions and/or the\nreplacement of the Participating Member Association with another member\nassociation. The FIFA Council or the relevant committee may decide, in particular,\nto replace the member association in question with another association."
+        },
+        {
+          "distance": 0.4401487708091736,
+          "metadata": {
+            "article_number": 23,
+            "token_count": 89,
+            "page_end": 38,
+            "page": 38,
+            "article_title": "ARTICLE 23: PROVISIONAL RELEASE LIST",
+            "paragraph_number": "23.1",
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 23: PROVISIONAL RELEASE LIST\n23.1 Each Participating Member Association shall provide FIFA with a list of a\nminimum of 35 and no more than 55 players (four of whom shall be goalkeepers,\nhereinafter: \u201cprovisional release list\u201d) whom it may call up in accordance\nwith the relevant provisions of Annexe 1 to the FIFA Regulations on the\nStatus and Transfer of Players and the mandatory release date as defined in\nthese Regulations."
+        },
+        {
+          "distance": 0.44053494930267334,
+          "metadata": {
+            "article_title": "ARTICLE 24: FINAL RELEASE LIST",
+            "article_number": 24,
+            "chunk_index": 0,
+            "page_end": 40,
+            "token_count": 36,
+            "page": 40,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "24.4"
+          },
+          "text": "ARTICLE 24: FINAL RELEASE LIST\n24.4 The final release list of 23 to 26 players and up to 27 team officials will be\npublished by FIFA after the submission deadline."
+        },
+        {
+          "distance": 0.4443581700325012,
+          "metadata": {
+            "article_title": "ARTICLE 23: PROVISIONAL RELEASE LIST",
+            "chunk_index": 0,
+            "page": 38,
+            "article_number": 23,
+            "paragraph_number": "23.2",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 38,
+            "token_count": 87
+          },
+          "text": "ARTICLE 23: PROVISIONAL RELEASE LIST\n23.2 Each Participating Member Association shall submit online a provisional release\nlist of players to FIFA of a minimum of 35 and no more than 55 players (at least\nfour of whom shall be goalkeepers), accompanied by an accreditation photo\nand a copy of the passport of each player appearing on the list. The provisional\nrelease list shall be submitted to FIFA by the deadline stipulated in the relevant\ncircular letter."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "question": "What is the weather forecast for the opening match?",
+      "answerable": false,
+      "matches": [
+        {
+          "distance": 0.30351459980010986,
+          "metadata": {
+            "page": 53,
+            "token_count": 143,
+            "article_title": "ARTICLE 35: OFFICIAL TRAINING SESSIONS, STADIUM\nFAMILIARISATION SESSIONS AND\nPRE\u2011MATCH WARM\u2011UPS",
+            "chunk_index": 0,
+            "page_end": 53,
+            "article_number": 35,
+            "paragraph_number": "35.4",
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 35: OFFICIAL TRAINING SESSIONS, STADIUM\nFAMILIARISATION SESSIONS AND\nPRE\u2011MATCH WARM\u2011UPS\n35.4 The teams will be entitled to warm up on the pitch before each match, weather\nand pitch conditions permitting. In principle, such warm\u2011up will be 30 minutes\nlong and will take place from 50 minutes prior to kick\u2011off until 20 minutes prior\nto kick\u2011off. If the pitch is not in good condition or if warm\u2011up sessions would\nnegatively affect the state of the pitch for the match, or if the pitch is to be\nused for ceremonies related to the FIFA World Cup 26, FIFA may shorten or\ncancel the warm\u2011up session timings and/or specify restricted areas of use."
+        },
+        {
+          "distance": 0.3247601389884949,
+          "metadata": {
+            "article_title": "ARTICLE 36: LAWS OF THE GAME",
+            "article_number": 36,
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 77,
+            "page": 56,
+            "page_end": 56,
+            "chunk_index": 0,
+            "paragraph_number": "36.6"
+          },
+          "text": "ARTICLE 36: LAWS OF THE GAME\n36.6 Extreme weather conditions may warrant cooling breaks to be implemented\nduring the course of a match in accordance with the protocols established by\nthe FIFA Medical Committee and/or documented in the FIFA Football Emergency\nMedicine Manual. Such breaks will be considered on a match\u2011by\u2011match basis.\nResponsibility for implementing and controlling cooling breaks resides with\nthe referee."
+        },
+        {
+          "distance": 0.3262196183204651,
+          "metadata": {
+            "page": 34,
+            "article_number": 20,
+            "chunk_index": 0,
+            "article_title": "ARTICLE 20: STADIUM ROOF",
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 90,
+            "page_end": 34,
+            "paragraph_number": "20.2"
+          },
+          "text": "ARTICLE 20: STADIUM ROOF\n20.2 If the match starts with the roof open and there is a serious deterioration\nin the weather conditions impacting the match, the referee, in consultation\nwith the FIFA Match Director, has the authority to order its closure during\nthe match. In such an event, the roof is to remain closed until the end of the\nmatch. The roof may only be opened or closed if there is no one on the pitch."
+        },
+        {
+          "distance": 0.328421950340271,
+          "metadata": {
+            "article_title": "ARTICLE 17: FRIENDLY/PREPARATION MATCHES",
+            "source": "FWC26regulationsEN.pdf",
+            "page_end": 31,
+            "page": 30,
+            "chunk_index": 0,
+            "article_number": 17,
+            "token_count": 381,
+            "paragraph_number": "17.1"
+          },
+          "text": "ARTICLE 17: FRIENDLY/PREPARATION MATCHES\n17.1 Each team taking part in the FIFA World Cup 26 is entitled to play friendly\nmatches and/or other preparation matches (\u201cclosed door\u201d training matches),\nbefore the final competition from the date of its arrival in one of the host\ncountries until five days prior to its first match in the FIFA World Cup 26,\naccording to the procedure for approval of friendly matches established in\nthe FIFA Regulations Governing International Matches and the following rules:\na) Prior approval must be given by the relevant host member association, the\nconfederations concerned and FIFA. In principle:\ni. Friendly/preparation matches in stadiums selected for use during the final\ncompetition will be prohibited; and\nii. Requests to play matches at Team Base Camp Training Sites (and, potentially,\nVenue\u2011Specific Training Sites) will be considered, taking into account the\nprevailing conditions, such as the quality of the field of play, the weather\nand operational considerations.\nFIFA may withhold its approval for matches to be played at the Team\nBase Camp Training Sites (or Venue\u2011Specific Training Sites) as from one\nmonth prior to the opening match of the final competition in order to\nensure that the field of play is of the highest quality.\nFor approved matches, all related costs (including the rental fee) must\nbe borne by the relevant participating member association(s).\nIn particular, FIFA may withhold its approval for matches intended to be\nheld at the above sites as from one month prior to the opening match\nof the final competition in order to ensure that the field of play is of the\nhighest quality.\nb) Each team shall comply with the FIFA Media and Marketing Regulations,\nthe FIFA Equipment Regulations and any other applicable FIFA regulations\nor guidelines.\nc) Teams drawn into the same group of the final competition shall not play\nfriendly/preparation matches against each other.\nd) Friendly/preparation matches must be played in accordance with the Laws"
+        },
+        {
+          "distance": 0.33850181102752686,
+          "metadata": {
+            "page_end": 52,
+            "article_number": 34,
+            "source": "FWC26regulationsEN.pdf",
+            "paragraph_number": "34.1",
+            "article_title": "ARTICLE 34: MATCH PROTOCOL",
+            "token_count": 97,
+            "page": 52,
+            "chunk_index": 0
+          },
+          "text": "ARTICLE 34: MATCH PROTOCOL\n34.1 The countdown to kick\u2011off provided to both teams in advance of the match shall\nbe strictly complied with by both teams. Each team is responsible for arriving\nat the stadium at the latest 90 minutes before the kick\u2011off of the respective\nmatch. The FIFA flag and the flag of the host country and both competing\nParticipating Member Associations shall be displayed in the stadium at every\nmatch in accordance with FIFA\u2019s Flag Protocol, unless FIFA states otherwise."
+        },
+        {
+          "distance": 0.3442545533180237,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "article_title": "ARTICLE 35: OFFICIAL TRAINING SESSIONS, STADIUM\nFAMILIARISATION SESSIONS AND\nPRE\u2011MATCH WARM\u2011UPS",
+            "token_count": 104,
+            "article_number": 35,
+            "page": 53,
+            "chunk_index": 0,
+            "paragraph_number": "35.2",
+            "page_end": 53
+          },
+          "text": "ARTICLE 35: OFFICIAL TRAINING SESSIONS, STADIUM\nFAMILIARISATION SESSIONS AND\nPRE\u2011MATCH WARM\u2011UPS\n35.2 Teams that are due to play a match in a stadium in which they have not\npreviously played will be entitled to a familiarisation session in that stadium on\neither the day before the match or two days before the match. The players and\nteam officials will be permitted to walk around the field of play (to inspect the\npitch only and wearing training shoes) and stadium to familiarise themselves\nwith the set\u2011up."
+        },
+        {
+          "distance": 0.349071204662323,
+          "metadata": {
+            "page_end": 34,
+            "page": 34,
+            "paragraph_number": "19.1",
+            "article_title": "ARTICLE 19: STADIUMS",
+            "article_number": 19,
+            "chunk_index": 0,
+            "token_count": 129,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 19: STADIUMS\n19.1 Matches shall be played on natural grass. For natural grass pitches, FIFA\u2019s\nguidelines and requirements shall be followed. In order to ensure that the field\nof play is of the highest quality, it shall not be used for a non\u2011football event\nas of two months before the first match held in the stadium in connection\nwith the FIFA World Cup 26. It shall also not be used for any kind of event as\nof one month before the first match held in the stadium in connection with\nthe FIFA World Cup 26. Any exemption to these deadlines is subject to FIFA\u2019s\nexplicit prior approval in writing."
+        },
+        {
+          "distance": 0.3507956266403198,
+          "metadata": {
+            "token_count": 376,
+            "article_number": 17,
+            "page_end": 32,
+            "paragraph_number": "17.2",
+            "article_title": "ARTICLE 17: FRIENDLY/PREPARATION MATCHES",
+            "chunk_index": 0,
+            "page": 31,
+            "source": "FWC26regulationsEN.pdf"
+          },
+          "text": "ARTICLE 17: FRIENDLY/PREPARATION MATCHES\n17.2 The rights emanating from an approved friendly and/or other preparation\nmatch in any of the host countries including, among others, all kinds of financial\nrights, audiovisual and radio recording, reproduction and broadcasting rights,\nmultimedia rights, marketing and promotional rights and ticketing rights,\nmay be commercialised by the teams participating in such friendly and/or\nother preparation matches subject to the following conditions (and provided\nno association is made with the FIFA World Cup 26, e.g. \u201cPreparation match\nfor the FIFA World Cup 26\u201d or other prohibited messaging pursuant to the\nFIFA Media and Marketing Regulations):\na) In the event of such match taking place at a Team Base Camp Training Site\n(or a Venue\u2011Specific Training Site), commercialisation is only permitted if\nthe friendly/preparation match takes place earlier than five days prior to the\nopening match of the FIFA World Cup 26.\nb) As from five days prior to the opening match of the FIFA World Cup 26,\nonly non\u2011commercialised friendly/preparation matches may take place at a\nTeam Base Camp Training Site (or Venue\u2011Specific Training Site).\nc) If such match does not take place at an official competition site,\ncommercialisation is permitted until five days prior to the team\u2019s first match\nof the FIFA World Cup 26.\nd) FIFA reserves the right to film any friendly/preparation matches in which\nthe Participating Member Association plays in a host country after the Final\nDraw for the FIFA World Cup 26 and before the start of the final competition.\nFor this purpose, FIFA filming crews and FIFA photographers will be accredited\nfor the friendly/preparation match as per the applicable procedures in place.\nAny footage captured may be provided to FIFA\u2019s Media Rights Licensees as\nsource material or as part of fully produced features and may be used in any\ncompetition\u2011related programming."
+        },
+        {
+          "distance": 0.3621017336845398,
+          "metadata": {
+            "source": "FWC26regulationsEN.pdf",
+            "chunk_index": 0,
+            "article_title": "ARTICLE 20: STADIUM ROOF",
+            "page_end": 34,
+            "article_number": 20,
+            "token_count": 57,
+            "page": 34,
+            "paragraph_number": "20.1"
+          },
+          "text": "ARTICLE 20: STADIUM ROOF\n20.1 If a stadium has a retractable roof, the FIFA Match Director shall decide\nbefore the match whether the roof shall be open or closed during the match.\nThis decision must be announced by the FIFA Match Director at the Match\nCoordination Meeting."
+        },
+        {
+          "distance": 0.36885154247283936,
+          "metadata": {
+            "page_end": 50,
+            "paragraph_number": "32.1",
+            "source": "FWC26regulationsEN.pdf",
+            "token_count": 124,
+            "page": 50,
+            "chunk_index": 0,
+            "article_number": 32,
+            "article_title": "ARTICLE 32: START LIST"
+          },
+          "text": "ARTICLE 32: START LIST\n32.1 The electronic start list system will be available and accessible eight hours\nprior to the kick\u2011off of the respective match with the full names and shirt\nnumbers of the maximum of 26 players listed on the final release list, together\nwith the full names of the officials eligible to be seated on the team bench.\nA maximum of 26 players (including a minimum of two goalkeepers) may be\nchosen for the start list. Changes can be made at the team\u2019s discretion up to\n90 minutes before kick\u2011off. The traditional paper start list will also be available\nprior to each match."
+        }
+      ]
+    }
+  ],
+  "corpus_audit": {
+    "cached_model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "raw_page_sample": "8\nARTICLE 1: FIFA WORLD CUP\u2122\n1.1 The FIFA World Cup\u2122 is a FIFA competition embodied in the FIFA Statutes.\n1.2 The FIFA World Cup takes place every four years. As a general rule, every\nassociation affiliated to FIFA may participate in the FIFA World Cup.\n1.3 Participation in the FIFA World Cup is free of charge.\n1.4 The FIFA World Cup 26\u2122 consists of a preliminary competition and a final\ncompetition.\n1.5 The final competition (\u201cFIFA World Cup 26\u201d)",
+    "cleaned_clause_sample": "1.1 The FIFA World Cup\u2122 is a FIFA competition embodied in the FIFA Statutes.",
+    "vector_norm": 1.0000000010179064,
+    "source": "FWC26regulationsEN.pdf",
+    "articles": 52,
+    "clause_documents": 215,
+    "chunks": 222,
+    "min_tokens": 22,
+    "max_tokens": 382,
+    "mean_tokens": 100.88738738738739,
+    "embedding_dimension": 384,
+    "query_vector_type": "float",
+    "model": "BAAI/bge-small-en-v1.5",
+    "package_versions": {
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.27.1",
+      "langchain-chroma": "1.2.0",
+      "ragas": "0.4.4"
+    },
+    "boundary_examples": [
+      {
+        "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.1 The FIFA World Cup\u2122 is a FIFA competition embodied in the FIFA Statutes.",
+        "metadata": {
+          "source": "FWC26regulationsEN.pdf",
+          "article_number": 1,
+          "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+          "paragraph_number": "1.1",
+          "page": 8,
+          "page_end": 8,
+          "token_count": 27,
+          "chunk_index": 0
+        }
+      },
+      {
+        "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.2 The FIFA World Cup takes place every four years. As a general rule, every\nassociation affiliated to FIFA may participate in the FIFA World Cup.",
+        "metadata": {
+          "source": "FWC26regulationsEN.pdf",
+          "article_number": 1,
+          "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+          "paragraph_number": "1.2",
+          "page": 8,
+          "page_end": 8,
+          "token_count": 40,
+          "chunk_index": 0
+        }
+      },
+      {
+        "text": "ARTICLE 1: FIFA WORLD CUP\u2122\n1.3 Participation in the FIFA World Cup is free of charge.",
+        "metadata": {
+          "source": "FWC26regulationsEN.pdf",
+          "article_number": 1,
+          "article_title": "ARTICLE 1: FIFA WORLD CUP\u2122",
+          "paragraph_number": "1.3",
+          "page": 8,
+          "page_end": 8,
+          "token_count": 23,
+          "chunk_index": 0
+        }
+      }
+    ]
+  }
+}

@@ -3,9 +3,10 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 PDF_PATH = PROJECT_ROOT / "data" / "raw" / "FWC26regulationsEN.pdf"
 CHROMA_DB = PROJECT_ROOT / "storage" / "chroma_db"
+EVALUATE_DATA_PATH = PROJECT_ROOT / "src" / "wordcup_rag" / "evaluation" / "dataset.json"
 EMBEDDING_MODEL_NAME = "BAAI/bge-small-en-v1.5"
 EMBEDDING_DEVICE = "cpu"
-COLLECTION_NAME = "fifa_regulations_clauses_v1"
+COLLECTION_NAME = "fifa_regulations_clauses_cosine_v2"
 FIRST_ARTICLE_PAGE = 8
 LAST_ARTICLE_PAGE = 72
 
@@ -49,3 +50,6 @@ Retrieved context:
 {context}
 """
 
+TOP_K = 5
+MAX_COSINE_DISTANCE = 0.25  # Development calibration; see reports/retrieval_study.json.
+REFUSAL_MESSAGE = "The provided documents do not contain sufficient information to answer this question."

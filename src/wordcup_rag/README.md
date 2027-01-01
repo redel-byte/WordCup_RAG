@@ -19,7 +19,7 @@ The notebook runs these steps individually. Imports do not download models or
 write a database. First use may download the tokenizer and embedding weights.
 
 `config/settings.py` contains paths, model name, chunk budgets, and collection.
-The new `fifa_regulations_clauses_v1` collection isolates this workflow from old
+The new `fifa_regulations_clauses_cosine_v2` collection isolates this workflow from old
 article/semantic experiments. Old collections are not deleted. Use a separate
 collection when changing embedding models or vector dimensions.
 
